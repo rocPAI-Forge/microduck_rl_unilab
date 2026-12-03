@@ -1,0 +1,33 @@
+# @package _global_
+# Microduck Arena `sock-heist-6m` v2: resume heist model_59500 with light
+# timings closer to the Arena (green 1.6-3.0 s, red 1.4-2.4 s), a higher
+# stand fraction, stronger stillness, and a slightly tighter walk band so the
+# duck learns to brake from speed without getting caught at 1.10 m/s.
+defaults:
+  - /task/microduck_heist_flat/mujoco
+  - _self_
+
+algo:
+  max_iterations: 1500
+  save_interval: 250
+  experiment_name: microduck_heist_v2
+  run_name: microduck_heist_v2
+
+env:
+  commands:
+    twist:
+      resampling_time_range: [1.4, 3.0]
+      rel_standing_envs: 0.50
+      rel_forward_envs: 0.0
+      high_speed_fraction: 0.0
+      ranges:
+        lin_vel_x: [0.6, 1.2]
+
+reward:
+  stillness:
+    func: microduck_rl_unilab.tasks.microduck.scoot_terms.stillness_at_zero_command
+    weight: 6.0
+    params:
+      command_name: twist
+      command_threshold: 0.01
+      vel_std: 0.05

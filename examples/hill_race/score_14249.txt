@@ -1,0 +1,28 @@
+sweep 18 commanded speeds 0.15–1.00 m/s
+   0.15 m/s  1.49s
+   0.20 m/s  1.54s
+   0.25 m/s  1.50s
+   0.30 m/s  fall at 1.04m
+   0.35 m/s  1.54s
+   0.40 m/s  1.45s
+   0.45 m/s  1.48s
+   0.50 m/s  1.46s
+   0.55 m/s  1.46s
+   0.60 m/s  1.44s
+   0.65 m/s  1.42s
+   0.70 m/s  1.49s
+   0.75 m/s  1.43s
+   0.80 m/s  1.42s
+   0.85 m/s  1.36s
+   0.90 m/s  1.38s
+   0.95 m/s  1.36s
+   1.00 m/s  1.38s
+
+scored at 0.90 m/s
+seed 1: finish   1.38s
+seed 2: finish   1.36s
+seed 3: finish   1.45s
+seed 4: finish   1.42s
+seed 5: finish   1.45s
+
+score 1.409s · 5/5 finished · replay from seed 4

@@ -31,13 +31,19 @@ ARENA = "https://pollen-robotics-microduck-arena.hf.space"
 REPO_URL = "https://github.com/rocPAI-Forge/microduck_rl_unilab"
 
 
-def manifest(name: str, description: str, event: str, kind: str) -> dict:
+def manifest(name: str, description: str, event: str, kind: str, accessories: list[str] | None = None) -> dict:
     return {
         "schema_version": 2,
         "model_api": 1,
         "obs_len": 61,
         "action_len": 14,
-        "robot": {"model": "microduck", "hw_rev": 1, "servos": "xl330", "control_hz": 50, "accessories": []},
+        "robot": {
+            "model": "microduck",
+            "hw_rev": 1,
+            "servos": "xl330",
+            "control_hz": 50,
+            "accessories": list(accessories or []),
+        },
         "name": name,
         "kind": kind,
         "entry_pose": "standing",
@@ -64,7 +70,13 @@ def publish(args: argparse.Namespace, token: str) -> str:
     with tempfile.TemporaryDirectory() as tmp:
         folder = Path(tmp)
         (folder / "policy.onnx").write_bytes(args.onnx.read_bytes())
-        (folder / "manifest.json").write_text(json.dumps(manifest(args.name, args.description, args.event, args.kind), indent=2) + "\n")
+        (folder / "manifest.json").write_text(
+            json.dumps(
+                manifest(args.name, args.description, args.event, args.kind, args.accessories),
+                indent=2,
+            )
+            + "\n"
+        )
         (folder / "README.md").write_text(readme(args.name, args.description, args.event))
         if args.timeline:
             (folder / "timeline.json").write_text(args.timeline.read_text())
@@ -94,6 +106,12 @@ def main() -> None:
     parser.add_argument("--name", default=None, help="policy name on the board (default: the repo name)")
     parser.add_argument("--description", default="Microduck policy trained with microduck_rl_unilab.")
     parser.add_argument("--kind", default="perpetual")
+    parser.add_argument(
+        "--accessories",
+        nargs="*",
+        default=[],
+        help="robot.accessories for the Hub manifest (e.g. rollers)",
+    )
     parser.add_argument("--timeline", type=Path, default=None, help="a stage event's timeline.json")
     parser.add_argument("--livery", default=None)
     parser.add_argument("--command-vx", type=float, default=None, help="race at one speed instead of the sweep")

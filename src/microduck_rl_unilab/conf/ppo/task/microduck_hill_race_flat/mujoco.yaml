@@ -1,0 +1,44 @@
+# @package _global_
+# Microduck Arena `hill-climb-1m5`: 1.5 m lane at slope_deg=8. Resumes the
+# sprint_race_straight gait on scene_flat_bam_hill8.xml (8° gravity tilt,
+# flat floor for UniLab spawn) with a slightly slower command band than the
+# flat race. Arena sweeps 0.15-1.0; the exported ONNX remaps that onto the
+# training band (scripts/remap_onnx_command.py).
+defaults:
+  - /task/microduck_sprint_race_straight_flat/mujoco
+  - _self_
+
+algo:
+  max_iterations: 2500
+  save_interval: 250
+  experiment_name: microduck_hill_race
+  run_name: microduck_hill_race
+
+env:
+  scene:
+    model_file: assets/robots/microduck/scene_flat_bam_hill8.xml
+  commands:
+    twist:
+      rel_standing_envs: 0.0
+      rel_forward_envs: 0.0
+      ranges:
+        lin_vel_x: [1.2, 1.8]
+        lin_vel_y: [-0.02, 0.02]
+        ang_vel_z: [-0.05, 0.05]
+
+reward:
+  tracking_lin_vel:
+    weight: 2.0
+    params: {std: 0.3872983346207417, command_name: twist}
+  head_pose_tracking:
+    weight: 0.0
+  head_upright:
+    weight: 0.0
+  head_facing_abs:
+    weight: 0.0
+  head_pitch_band:
+    weight: 0.0
+  head_roll_band:
+    weight: 0.0
+  head_tilt_excess:
+    weight: 0.0

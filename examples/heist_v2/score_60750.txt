@@ -1,0 +1,31 @@
+sweep 21 commanded speeds 0.20–1.20 m/s
+   0.20 m/s  caught at 0.12m
+   0.25 m/s  caught at 0.19m
+   0.30 m/s  34.43s
+   0.35 m/s  29.91s
+   0.40 m/s  25.82s
+   0.45 m/s  fall at 4.77m
+   0.50 m/s  caught at 4.18m
+   0.55 m/s  caught at 0.45m
+   0.60 m/s  caught at 0.49m
+   0.65 m/s  fall at 1.07m
+   0.70 m/s  fall at 3.59m
+   0.75 m/s  caught at 0.60m
+   0.80 m/s  fall at 2.10m
+   0.85 m/s  fall at 1.24m
+   0.90 m/s  caught at 5.92m
+   0.95 m/s  fall at 1.74m
+   1.00 m/s  caught at 2.40m
+   1.05 m/s  caught at 0.63m
+   1.10 m/s  caught at 0.66m
+   1.15 m/s  caught at 0.72m
+   1.20 m/s  caught at 0.72m
+
+scored at 0.35 m/s
+seed 1: finish   29.91s
+seed 2: caught   —
+seed 3: caught   —
+seed 4: finish   28.49s
+seed 5: caught   —
+
+score 35.680s · 2/5 finished · replay from seed 4
