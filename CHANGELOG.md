@@ -6,49 +6,51 @@ tag `v<version>` with a matching GitHub release. Checkpoints live in
 
 ## Unreleased
 
-- Microduck Arena entries and tools (`docs/ARENA.md`): two 2 m Sprint entries
-  (`sprint_head_upright` 1.587 s, `sprint_stand` 1.997 s, 5/5 each) and the
-  Got a Talent troupe "Domino ducks" (`arena_entries/talent/`).
-  `scripts/arena_publish.py` publishes an ONNX to the Hub and enters it;
-  `scripts/arena_stage_preview.py` and `scripts/render_arena_trace.py` play and
-  render a stage with local policies. A race-specific sprint
-  (`microduck_sprint_race_flat`) ran flat out at every command but no faster
-  (best 1.646 s) and was not entered.
-- Foot friction for the walking tasks, measured (roadmap item 12,
-  `docs/audits/friction_combination.md`): a priority-1 walking scene
-  (`scripts/make_prio_walk_robot.py`) lets foot friction below 1.0 take
-  effect. `sprint_stand/model_59000` holds 99.6–100% at friction 0.5 and
-  above. A retrain on 0.4–1.3 helped at 0.2–0.3 but learned a crouched stand
-  that fails the MotrixSim stand, so it was not published.
-  `scripts/eval_sprint_speed.py` now zeroes `high_speed_fraction` and
-  `straight_fraction` and reports `trunk_height_m`.
-- MotrixSim cross-check for the motion examples (`scripts/sim2sim_tricks.py`,
-  `docs/audits/sim2sim_tricks.md`): each checkpoint runs on MuJoCo and Motrix
-  with the same protocol. Roulade, tumble, ball kick, scoot and stilts pass
-  (within 10 points of MuJoCo, three seeds). Sit/stand (63–73% against
-  81–89%), the dribble (18–23% against 56–58%) and basketball (8–11% against
-  99–100%) fail.
-- Policy switching (`docs/DEPLOY.md#switching-policies`): ONNX exports for
-  velstand, the roulade, the tumble, sit/stand and both kicks;
-  `Controller.take_over` hands over with the last action kept; and
-  `scripts/deploy_switch_sim.py` rehearses stand → kick → roulade → sit/stand
-  → tumble on one simulated ground-contact robot (kick 1.0–1.1 m/s, roulade
-  97–100%, tumble 100%, standing 100% at the end, three seeds). It also found
-  that `sprint_stand` falls 25–31% within 2 s on the ground-contact model.
-- A real ball kick (`examples/ballkick/`): upstream microduck_rl's published
-  `ball_kick_right/left.onnx`, converted and not retrained, in a matching scene
-  (`microduck_ballkick_flat`, `scripts/make_ballkick_scene.py`: ground-contact
-  duck, 70 mm / 15 g ball, `reset_ballkick`). From standing: kicked 99.2–100%,
-  peak ball speed about 1.3 m/s, 98–100% standing after. `scripts/eval_ballkick.py`
-  scores a checkpoint or an ONNX.
-- CI: GitHub Actions runs the test suite on every PR and push to main (CPU
-  torch); the MJWarp smoke tests skip without `mujoco-warp`.
-- `docs/HARDWARE_BRINGUP.md` and `scripts/hardware_bringup.py` check the
-  robot side before the first policy step: static IMU, IMU axes and signs,
-  default pose (zero offsets, swapped IDs), per-joint direction with a by-eye
-  confirmation from the MJCF axes, loop timing, and a guarded 5 s stand. They
-  run against any adapter with `read`, `heading`, `write_goals`, and
-  `set_torque` (`microduck_rl_unilab.deploy.bringup`).
+## 0.6.0
+
+Completes Microduck Arena coverage on all six events with published race
+policies and tools. Sprint 1.403 s, Hill Climb 1.409 s, Sock Heist 13.231 s
+(all 5/5), Roller Sprint 3.527 s (bootstrap), Tug of War +9.4 cm, and the
+Got a Talent "Domino ducks" face-off troupe. Dependencies are unchanged;
+Arena race checkpoints are simulation-only and are not Motrix-gated.
+`sprint_stand/model_59000` stays the hardware starting point.
+
+### Known limitations
+
+- Unchanged from 0.5.1: no turning in place; 1.0 m/s loses margin on MotrixSim
+  and under servo backlash; on `robotd`, set the `[policy]` values in
+  `docs/DEPLOY.md`; nothing has run on a robot.
+- Stilts, sit/stand, scoot and basketball limitations from 0.5.1 still hold.
+- Walking-task foot friction below 1.0 is still roadmap item 12.
+- Roller Sprint ships a Hub bootstrap (`cdeplanne/microduck-roller`); a
+  ROCm-trained BAM rollers replacement is not ready yet (UniLab foot-sensor
+  naming on the rollers scene).
+- Tug of War uses the hill-race gait; a dedicated backwards resume did not
+  beat +9.4 cm in 2000 iterations.
+
+### Changes
+
+- Docs checked for consistency before the release: the roadmap status names
+  0.6.0; the READMEs point at `v0.6.0`.
+- Microduck Arena race policies (`docs/ARENA.md`):
+  - 2 m Sprint [`examples/sprint_race_v2/`](examples/sprint_race_v2/) 1.403 s
+    (prior: `sprint_race_straight` 1.411 s with ONNX command remap).
+  - 1.5 m Hill Climb [`examples/hill_race/`](examples/hill_race/) 1.409 s on
+    an 8° gravity-tilt scene (prior: `sprint_straight_cmd` 2.048 s).
+  - 6 m Sock Heist [`examples/heist_v2/`](examples/heist_v2/) 13.231 s
+    (prior: `heist` 13.516 s).
+  - 2 m Roller Sprint [`examples/roller_sprint/`](examples/roller_sprint/)
+    3.527 s bootstrap with `robot.accessories=["rollers"]`.
+  - Tug of War [`examples/tug/`](examples/tug/) +9.4 cm (hill-race gait).
+  - Got a Talent face-off bowling troupe (`arena_entries/talent/`).
+- Arena tools: `scripts/arena_publish.py` supports `--accessories`; stage
+  preview/render updates for the talent timelines.
+- Task configs for `microduck_{hill_race,heist_v2,sprint_race_v2,roller_sprint,tug}_flat`
+  and rollers / hill-8° scene assets under `assets/robots/microduck/`.
+- Also from since 0.5.1 (already on `main`): Arena publish/preview tools and
+  the first sprint/heist/hill entries; foot-friction measurement (item 12);
+  MotrixSim trick cross-check; policy switching rehearsal; real ball kick
+  examples; CI on GitHub Actions; hardware bring-up checklist.
 
 ## 0.5.1
 

@@ -43,7 +43,7 @@ def build_model(num_ducks: int, width: int, height: int) -> mujoco.MjModel:
 
 
 def render(trace: np.ndarray, ctrl_dt: float, out: Path, width: int, height: int, stride: int,
-           distance: float, elevation: float) -> None:
+           distance: float, elevation: float, lookat: tuple[float, float, float] = (0.0, 0.0, 0.12)) -> None:
     model = build_model(trace.shape[0], width, height)
     data = mujoco.MjData(model)
     addresses = []
@@ -54,7 +54,7 @@ def render(trace: np.ndarray, ctrl_dt: float, out: Path, width: int, height: int
     renderer = mujoco.Renderer(model, height=height, width=width)
     camera = mujoco.MjvCamera()
     camera.type = mujoco.mjtCamera.mjCAMERA_FREE
-    camera.lookat[:] = (0.0, 0.0, 0.12)
+    camera.lookat[:] = lookat
     camera.distance = distance
     camera.azimuth = 180.0
     camera.elevation = elevation
@@ -87,12 +87,13 @@ def main() -> None:
     parser.add_argument("--stride", type=int, default=2, help="control steps per video frame")
     parser.add_argument("--distance", type=float, default=2.1)
     parser.add_argument("--elevation", type=float, default=-12.0)
+    parser.add_argument("--lookat", type=float, nargs=3, default=[0.0, 0.0, 0.12], help="stage x y z")
     args = parser.parse_args()
     saved = np.load(args.trace)
     trace = np.concatenate((saved["settle"], saved["trace"]), axis=1)
     args.video.parent.mkdir(parents=True, exist_ok=True)
     render(trace, float(saved["ctrl_dt"]), args.video, args.width, args.height, args.stride,
-           args.distance, args.elevation)
+           args.distance, args.elevation, tuple(args.lookat))
     print(f"wrote {args.video}")
 
 

@@ -1,0 +1,28 @@
+sweep 18 commanded speeds 0.30–2.00 m/s
+   0.30 m/s  fall at 1.61m
+   0.40 m/s  fall at 1.73m
+   0.50 m/s  fall at 1.53m
+   0.60 m/s  timeout at 1.72m
+   0.70 m/s  3.44s
+   0.80 m/s  3.50s
+   0.90 m/s  fall at 1.95m
+   1.00 m/s  3.66s
+   1.10 m/s  3.87s
+   1.20 m/s  4.20s
+   1.30 m/s  5.58s
+   1.40 m/s  timeout at 0.00m
+   1.50 m/s  timeout at -0.01m
+   1.60 m/s  timeout at -0.03m
+   1.70 m/s  timeout at -0.03m
+   1.80 m/s  timeout at 0.02m
+   1.90 m/s  timeout at 0.08m
+   2.00 m/s  timeout at 0.24m
+
+scored at 0.70 m/s
+seed 1: finish   3.44s
+seed 2: finish   3.47s
+seed 3: finish   3.50s
+seed 4: finish   3.76s
+seed 5: finish   3.47s
+
+score 3.527s · 5/5 finished · replay from seed 5

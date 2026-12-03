@@ -1,0 +1,6 @@
+seed 1: west lost        -8.7 cm at 45.00 s
+seed 2: east lost       -22.5 cm at 45.00 s
+seed 3: west lost        -6.0 cm at 45.00 s
+seed 4: east lost       -22.4 cm at 45.00 s
+seed 5: west lost       -24.4 cm at 45.00 s
+rating: -16.8 cm · replay from seed 4

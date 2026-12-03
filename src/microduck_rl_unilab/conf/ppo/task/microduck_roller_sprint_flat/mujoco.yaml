@@ -1,0 +1,42 @@
+# @package _global_
+# Microduck Arena `roller-sprint-2m` (rig=rollers). Resume the flat race gait
+# on the BAM rollers scene; Arena sweeps 0.30-2.00. Export remaps that onto
+# the training band; publish with robot.accessories=["rollers"].
+defaults:
+  - /task/microduck_sprint_race_straight_flat/mujoco
+  - _self_
+
+algo:
+  max_iterations: 2000
+  save_interval: 250
+  experiment_name: microduck_roller_sprint
+  run_name: microduck_roller_sprint
+
+env:
+  scene:
+    model_file: assets/robots/microduck/rollers/scene_flat_rollers_bam.xml
+  commands:
+    twist:
+      rel_standing_envs: 0.0
+      rel_forward_envs: 0.0
+      ranges:
+        lin_vel_x: [1.2, 2.4]
+        lin_vel_y: [-0.02, 0.02]
+        ang_vel_z: [-0.05, 0.05]
+
+reward:
+  tracking_lin_vel:
+    weight: 2.0
+    params: {std: 0.3872983346207417, command_name: twist}
+  head_pose_tracking:
+    weight: 0.0
+  head_upright:
+    weight: 0.0
+  head_facing_abs:
+    weight: 0.0
+  head_pitch_band:
+    weight: 0.0
+  head_roll_band:
+    weight: 0.0
+  head_tilt_excess:
+    weight: 0.0
