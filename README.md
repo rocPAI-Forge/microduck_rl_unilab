@@ -155,14 +155,14 @@ simulated robot ([Switching policies](docs/DEPLOY.md#switching-policies)).
 
 The same exports race in Pollen's
 [Microduck Arena](https://huggingface.co/spaces/pollen-robotics/microduck-arena):
-2 m Sprint 1.411 s, Hill Climb 2.048 s and Sock Heist 13.5 s (5/5 finishes
-each), and a Got a Talent troupe of tumble, roulade, sit/stand and walking
-ducks. Entries, scores and
-the publish/preview tools are in [`docs/ARENA.md`](docs/ARENA.md).
+2 m Sprint 1.403 s, Hill Climb 1.409 s, Sock Heist 13.231 s (5/5 finishes
+each), Roller Sprint 3.527 s, Tug of War +9.4 cm, and a Got a Talent
+face-off troupe. Entries, scores and the publish/preview tools are in
+[`docs/ARENA.md`](docs/ARENA.md).
 
 ## Version
 
-Current release: **0.5.1** (git tag `v0.5.1`). Release contents, checked
+Current release: **0.6.0** (git tag `v0.6.0`). Release contents, checked
 policies, and known limitations are in [`CHANGELOG.md`](CHANGELOG.md).
 
 ## Simulators: train on MuJoCo, check on MotrixSim
