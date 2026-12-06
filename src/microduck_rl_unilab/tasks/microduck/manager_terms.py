@@ -524,6 +524,81 @@ class SitStandCommandCfg(UniformVelocityCommandCfg):
         return SitStandCommand(self, env)
 
 
+class ArenaLightsCommand(MicroduckVelocityCommand):
+    """Microduck Arena Sock Heist lights: one forward speed per episode, zeroed on red.
+
+    The Arena races a policy at one commanded speed from its sweep and zeroes the
+    command for each red light of a fixed timetable (first red 0.7-0.96 s in, greens
+    2.1-3.2 s, reds 1.4-2.4 s across its five seeds). Speed and lateral/yaw commands
+    come from the parent's sampler at reset; the light timer then owns the forward
+    command. Set ``resampling_time_range`` longer than an episode so the parent does
+    not resample mid-run.
+    """
+
+    def __init__(self, cfg: ArenaLightsCommandCfg, env: ManagerBasedRlEnv):
+        super().__init__(cfg, env)
+        self._first_red = tuple(float(v) for v in cfg.first_red_s)
+        self._green = tuple(float(v) for v in cfg.green_s)
+        self._red_s = tuple(float(v) for v in cfg.red_s)
+        for label, (low, high) in (("first_red_s", self._first_red), ("green_s", self._green), ("red_s", self._red_s)):
+            if not (np.isfinite(low) and np.isfinite(high) and 0.0 < low <= high):
+                raise ValueError(f"ArenaLightsCommand {label} must be positive and ordered")
+        self._speed = np.zeros(self.num_envs, dtype=get_global_dtype())
+        self._timer = np.zeros(self.num_envs, dtype=get_global_dtype())
+        self._red = np.zeros(self.num_envs, dtype=np.bool_)
+
+    @property
+    def red(self) -> np.ndarray:
+        return self._red
+
+    def _start_lights(self, ids: np.ndarray) -> None:
+        rng = self._env.rng
+        low, high = (float(v) for v in self.cfg.ranges.lin_vel_x)
+        self._speed[ids] = rng.uniform(low, high, len(ids))
+        self._timer[ids] = rng.uniform(*self._first_red, len(ids))
+        self._red[ids] = False
+        self.is_standing_env[ids] = False
+        self._apply(ids)
+
+    def _apply(self, ids: np.ndarray | slice) -> None:
+        self.vel_command_b[ids, 0] = np.where(self._red[ids], 0.0, self._speed[ids])
+        self.vel_command_b[ids, 1] = np.where(self._red[ids], 0.0, self.vel_command_b[ids, 1])
+        self.vel_command_w[ids, :2] = self.vel_command_b[ids, :2]
+
+    def compute(self, dt: float | np.ndarray, env_ids: np.ndarray | None = None) -> None:
+        super().compute(dt, env_ids)
+        if env_ids is not None:
+            ids = np.asarray(env_ids, dtype=np.int32)
+            fresh = ids[self._env.episode_length_buf[ids] <= 1]
+            if len(fresh) > 0:
+                self._start_lights(fresh)
+            return
+        step = np.broadcast_to(np.asarray(dt, dtype=get_global_dtype()), (self.num_envs,))
+        fresh = np.flatnonzero(self._env.episode_length_buf <= 1)
+        if len(fresh) > 0:
+            self._start_lights(fresh)
+        self._timer -= step
+        flip = np.flatnonzero(self._timer <= 0.0)
+        if len(flip) > 0:
+            rng = self._env.rng
+            self._red[flip] = ~self._red[flip]
+            self._timer[flip] = np.where(
+                self._red[flip], rng.uniform(*self._red_s, len(flip)), rng.uniform(*self._green, len(flip))
+            )
+        self.is_standing_env[:] = self._red
+        self._apply(slice(None))
+
+
+@dataclass(kw_only=True)
+class ArenaLightsCommandCfg(MicroduckVelocityCommandCfg):
+    first_red_s: tuple[float, float] = (0.7, 1.0)
+    green_s: tuple[float, float] = (2.1, 3.2)
+    red_s: tuple[float, float] = (1.4, 2.4)
+
+    def build(self, env: ManagerBasedRlEnv) -> ArenaLightsCommand:
+        return ArenaLightsCommand(self, env)
+
+
 class _JointCommandTerm(ManagerTermBase):
     _allowed_params = frozenset({"asset_cfg", "command_name"})
 
@@ -1132,6 +1207,8 @@ def body_pose_tracking(
 
 
 __all__ = [
+    "ArenaLightsCommand",
+    "ArenaLightsCommandCfg",
     "GroundPickPhaseCommand",
     "GroundPickPhaseCommandCfg",
     "MicroduckVelocityCommand",

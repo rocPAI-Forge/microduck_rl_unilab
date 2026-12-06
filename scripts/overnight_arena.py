@@ -276,10 +276,69 @@ def tug_sweep(deadline: dt.datetime) -> None:
         maybe_enter("tug_v3", "tug-of-war", f"Tug sweep {best[1].stem}, NaN-safe")
 
 
+HEIST_V4_RUN = REPO / "logs/rsl_rl_ppo/MicroduckSprintFlat/2026-12-06_19-51-46_mujoco"
+
+
+def dense_plan() -> list[Job]:
+    """Arena scores swing between neighbouring weights, so save often and keep the best."""
+    every = lambda n: [f"algo.save_interval={n}"]  # noqa: E731
+    return [
+        Job("dense_heist_17000", "microduck_heist_race_v4_flat", "sock-heist-6m", HEIST_V4_RUN, 17000, 1000,
+            note="ROCm heist_race_v4 continued from 17000, dense checkpoint pick", extra=every(25)),
+        Job("dense_hill", "microduck_hill_race_v2_flat", "hill-climb-1m5", REPO / "examples/hill_race", 14249, 300,
+            remap=(0.15, 1.0, 1.6, 2.4), note="ROCm hill_race_v2, dense checkpoint pick", extra=every(5)),
+        Job("dense_heist_fresh", "microduck_heist_race_v4_flat", "sock-heist-6m", REPO / "examples/sprint_race_v2",
+            14500, 3000, note="ROCm heist_race_v4 rerun, dense checkpoint pick", extra=every(25)),
+        Job("dense_sprint", "microduck_sprint_race_v4_flat", "sprint-2m", REPO / "examples/sprint_race_v2", 14500, 2000,
+            remap=(0.2, 1.2, 2.2, 3.0), note="ROCm sprint_race_v4, dense checkpoint pick", extra=every(25)),
+    ]
+
+
+def lights_plan() -> list[Job]:
+    """Heist on the Arena's light protocol (ArenaLightsCommand), dense checkpoints."""
+    return [
+        Job("heist_v5_lights", "microduck_heist_race_v5_flat", "sock-heist-6m", REPO / "examples/sprint_race_v2",
+            14500, 3000, note="ROCm heist_race_v5: race_v2 gait trained on Arena-style lights",
+            extra=["algo.save_interval=25"]),
+    ]
+
+
+def run_plan(jobs: list[Job], deadline: dt.datetime) -> None:
+    for job in jobs:
+        if dt.datetime.now() > deadline - dt.timedelta(minutes=40):
+            summary(f"- skipped {job.tag}: too close to the deadline")
+            continue
+        train(job, deadline)
+        maybe_enter(job.tag, job.event, job.note)
+    state = load_state()
+    summary("\n## Board after the plan (our entries)\n")
+    for event, value in state.items():
+        summary(f"- {event}: {value}")
+    log("done")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--deadline", default="07:30", help="HH:MM, next occurrence")
+    parser.add_argument("--plan", choices=("overnight", "dense", "lights"), default="overnight")
+    parser.add_argument("--after", default=None, help="systemd --user unit to wait for before starting")
     args = parser.parse_args()
+    if args.after:
+        while subprocess.run(["systemctl", "--user", "is-active", "--quiet", args.after]).returncode == 0:
+            time.sleep(60)
+    if args.plan in ("dense", "lights"):
+        now = dt.datetime.now()
+        hh, mm = map(int, args.deadline.split(":"))
+        deadline = now.replace(hour=hh, minute=mm, second=0, microsecond=0)
+        if deadline <= now:
+            deadline += dt.timedelta(days=1)
+        with open(SUMMARY, "a" if args.after else "w") as f:
+            f.write(f"\n# {args.plan} plan ({now:%Y-%m-%d %H:%M} → {deadline:%H:%M})\n\n"
+                    "Dense checkpoints, each scored on the Arena runner; a gate-passing best (strictly "
+                    "better, 5/5, identical on a second run) is entered.\n\n")
+        log(f"{args.plan} plan start; deadline {deadline}; board {load_state()}")
+        run_plan(dense_plan() if args.plan == "dense" else lights_plan(), deadline)
+        return
     now = dt.datetime.now()
     hh, mm = map(int, args.deadline.split(":"))
     deadline = now.replace(hour=hh, minute=mm, second=0, microsecond=0)
