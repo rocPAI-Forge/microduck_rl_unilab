@@ -1,0 +1,17 @@
+# @package _global_
+# Sock Heist v4c: resume the best heist_race_v4 checkpoint with a faster green-light
+# band. The Arena keeps the best of its 0.20-1.20 sweep and v4 scored best at 1.05,
+# so the faster the duck runs on green (while still stopping on red), the better.
+defaults:
+  - /task/microduck_heist_race_v4_flat/mujoco
+  - _self_
+
+algo:
+  experiment_name: microduck_heist_race_v4c
+  run_name: microduck_heist_race_v4c
+
+env:
+  commands:
+    twist:
+      ranges:
+        lin_vel_x: [1.6, 2.8]

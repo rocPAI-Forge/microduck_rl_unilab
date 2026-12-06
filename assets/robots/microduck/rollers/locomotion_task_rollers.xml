@@ -1,0 +1,26 @@
+<mujoco model="microduck rollers locomotion task">
+  <!-- locomotion_task.xml for the roller rig: same sensors, and a home keyframe that
+       covers the four passive wheel joints (at 0, as the Arena's keyframe holds them),
+       which sit after each leg's ankle in document order. -->
+  <sensor>
+    <contact name="left_foot_contact" geom1="floor" geom2="left_foot_collision" data="force" num="1" reduce="mindist"/>
+    <contact name="right_foot_contact" geom1="floor" geom2="right_foot_collision" data="force" num="1" reduce="mindist"/>
+    <contact name="self_collision_trunk_left_leg" geom1="trunk_base_self_collision" geom2="left_leg_self_collision" data="found" num="1" reduce="none"/>
+    <contact name="self_collision_trunk_right_leg" geom1="trunk_base_self_collision" geom2="right_leg_self_collision" data="found" num="1" reduce="none"/>
+    <contact name="self_collision_legs" geom1="left_leg_self_collision" geom2="right_leg_self_collision" data="found" num="1" reduce="none"/>
+  </sensor>
+
+  <keyframe>
+    <key name="home" qpos="
+        0 0 0.12 1 0 0 0
+        0 -0.08726646259971647 -0.457924 -0.004940 0.452984
+        0 0
+        0.3490658503988659 0.3490658503988659 0 0
+        0 0.08726646259971647 0.457924 0.004940 -0.452984
+        0 0"
+      ctrl="
+        0 -0.08726646259971647 -0.457924 -0.004940 0.452984
+        0.3490658503988659 0.3490658503988659 0 0
+        0 0.08726646259971647 0.457924 0.004940 -0.452984"/>
+  </keyframe>
+</mujoco>

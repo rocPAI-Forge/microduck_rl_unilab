@@ -1,0 +1,55 @@
+# @package _global_
+# Sock Heist v4: built on race_v2's own task, not the sprint_stand heist chain.
+# heist_race v1-v3 resumed race_v2 inside the heist chain, where the gait fell within
+# 0.3 s before any learning; every run then settled on standing still. Here the race
+# environment is kept, the command is re-drawn every 1.4-3.0 s with 35% stands (Arena
+# lights), the ungated progress terms are replaced by command_progress (0 on a zero
+# command), stillness pays on red, and yaw/heading tracking are tie-breakers so that
+# standing still no longer collects them in full.
+defaults:
+  - /task/microduck_sprint_race_v2_flat/mujoco
+  - _self_
+
+algo:
+  max_iterations: 3000
+  save_interval: 250
+  experiment_name: microduck_heist_race_v4
+  run_name: microduck_heist_race_v4
+
+env:
+  max_episode_seconds: 20.0
+  commands:
+    twist:
+      resampling_time_range: [1.4, 3.0]
+      rel_standing_envs: 0.35
+      rel_forward_envs: 0.0
+      ranges:
+        lin_vel_x: [1.2, 2.4]
+        lin_vel_y: [-0.02, 0.02]
+        ang_vel_z: [-0.05, 0.05]
+
+reward:
+  forward_progress:
+    weight: 0.0
+  spawn_progress:
+    weight: 0.0
+  progress_lin:
+    func: microduck_rl_unilab.tasks.microduck.scoot_terms.command_progress
+    weight: 10.0
+    params: {command_name: twist, axis: lin_x, min_cmd: 0.01}
+  tracking_lin_vel:
+    weight: 2.0
+    params: {std: 0.5, command_name: twist}
+  stillness:
+    func: microduck_rl_unilab.tasks.microduck.scoot_terms.stillness_at_zero_command
+    weight: 6.0
+    params:
+      command_name: twist
+      command_threshold: 0.01
+      vel_std: 0.05
+  tracking_ang_vel:
+    weight: 1.0
+  heading_hold:
+    weight: 0.5
+  fall:
+    weight: -100.0

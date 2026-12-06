@@ -1,0 +1,98 @@
+# @package _global_
+# Microduck Arena `sprint-2m` v4: v3 raised progress caps but mean_vx stayed
+# ~1.45 m/s (board still 1.40+ s). Diagnosis: tracking_lin_vel still pulled
+# toward unreachable cmds, and stride_length saturated at stride_cap 0.10 m
+# while the leader runs ~2.5 m/s at similar hip excursion (higher cadence).
+# v4 turns speed tracking off, pays harder for uncapped-ish progress, and
+# raises stride / thigh-swing caps so a faster scissor is rewarded. Resume
+# race_v2 (1.403 s). Remap Arena 0.20-1.20 onto 2.2-3.0. Enter only if local
+# score beats 1.403 s at 5/5.
+defaults:
+  - /task/microduck_sprint_race_v2_flat/mujoco
+  - _self_
+
+algo:
+  max_iterations: 3000
+  save_interval: 250
+  experiment_name: microduck_sprint_race_v4
+  run_name: microduck_sprint_race_v4
+
+env:
+  commands:
+    twist:
+      rel_standing_envs: 0.0
+      rel_forward_envs: 0.0
+      ranges:
+        lin_vel_x: [2.2, 3.0]
+        lin_vel_y: [-0.02, 0.02]
+        ang_vel_z: [-0.05, 0.05]
+  curriculum:
+    spawn_progress_weight: null
+    heading_abs_weight: null
+    action_rate_weight: null
+
+reward:
+  tracking_lin_vel:
+    weight: 0.0
+  tracking_ang_vel:
+    weight: 3.0
+    params: {std: 0.7071067811865476, command_name: twist}
+  forward_progress:
+    weight: 10.0
+    params:
+      speed_cap: 3.5
+  spawn_progress:
+    weight: 10.0
+    params:
+      speed_cap: 3.5
+  stride_length:
+    weight: 2.5
+    params:
+      command_name: twist
+      command_threshold: 0.01
+      stride_cap: 0.18
+      tau_s: 0.35
+      asset_cfg:
+        _target_: unilab.managers.SceneEntityCfg
+        name: robot
+        body_names: [ankle_left, ankle_right]
+        preserve_order: true
+  leg_alternation:
+    weight: 3.0
+    params:
+      command_name: twist
+      command_threshold: 0.01
+      swing_cap_deg: 75.0
+      tau_s: 0.35
+      asset_cfg:
+        _target_: unilab.managers.SceneEntityCfg
+        name: robot
+        joint_names: [left_hip_pitch, right_hip_pitch]
+        preserve_order: true
+  air_time:
+    weight: 0.8
+  action_rate:
+    weight: -0.05
+  upright:
+    weight: 0.4
+  heading_abs:
+    weight: -1.2
+  cross_track:
+    weight: -1.3
+  straightness:
+    weight: -0.7
+  fall:
+    func: unilab.envs.mdp.is_terminated
+    weight: -300.0
+  head_pose_tracking:
+    weight: 0.0
+  head_upright:
+    weight: 0.0
+  head_facing_abs:
+    weight: 0.0
+  head_pitch_band:
+    weight: 0.0
+  head_roll_band:
+    weight: 0.0
+  head_tilt_excess:
+    weight: 0.0

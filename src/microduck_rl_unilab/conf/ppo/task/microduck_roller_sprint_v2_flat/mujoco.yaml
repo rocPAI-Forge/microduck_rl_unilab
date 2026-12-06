@@ -1,0 +1,31 @@
+# @package _global_
+# Roller Sprint take 2. The first run collapsed into standing still (reward ~800 from
+# staying alive, forward_progress ~0.001). command_progress (achieved / commanded
+# forward speed) now pays for rolling at the commanded speed, and the walking-only
+# shaping terms that a skating gait cannot satisfy are off.
+defaults:
+  - /task/microduck_roller_sprint_flat/mujoco
+  - _self_
+
+algo:
+  max_iterations: 2500
+  experiment_name: microduck_roller_sprint_v2
+  run_name: microduck_roller_sprint_v2
+
+reward:
+  progress_lin:
+    func: microduck_rl_unilab.tasks.microduck.scoot_terms.command_progress
+    weight: 10.0
+    params: {command_name: twist, axis: lin_x, min_cmd: 0.01}
+  forward_progress:
+    weight: 6.0
+    params:
+      speed_cap: 3.0
+  leg_alternation:
+    weight: 0.0
+  stride_length:
+    weight: 0.0
+  alternate_steps:
+    weight: 0.0
+  contact_symmetry:
+    weight: 0.0
