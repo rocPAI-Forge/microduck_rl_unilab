@@ -10,17 +10,24 @@ loads there unchanged.
 
 | Event | Entry | Policy | Score |
 |---|---|---|---|
-| 2 m Sprint | [`sprint-race-straight-rocm`](https://huggingface.co/spaces/pollen-robotics/microduck-arena#/r/01M8VVJ9EBMFV602GZ5Y98) | [`examples/sprint_race_v2/`](../examples/sprint_race_v2/) | 1.403 s, 5/5 |
+| 2 m Sprint | [`sprint-race-straight-rocm`](https://huggingface.co/spaces/pollen-robotics/microduck-arena#/r/01M975RYXDWMFM1K8YXWJ3) | [`examples/dense_sprint/`](../examples/dense_sprint/) (v4 dense pick, remapped 2.2–3.0) | 1.354 s, 5/5 |
+| 2 m Sprint | [`sprint-race-straight-rocm`](https://huggingface.co/spaces/pollen-robotics/microduck-arena#/r/01M901WQAN76QJ1ATHGQKE) (prior) | [`examples/sprint_race_v4/`](../examples/sprint_race_v4/) (race_v2 remapped 2.2–3.0) | 1.384 s, 5/5 |
+| 2 m Sprint | [`sprint-race-straight-rocm`](https://huggingface.co/spaces/pollen-robotics/microduck-arena#/r/01M8VVJ9EBMFV602GZ5Y98) (prior) | [`examples/sprint_race_v2/`](../examples/sprint_race_v2/) | 1.403 s, 5/5 |
 | 2 m Sprint | [`sprint-race-straight-rocm`](https://huggingface.co/spaces/pollen-robotics/microduck-arena#/r/01M8EW74ZW0J4SBM9WW2CT) (prior) | [`examples/sprint_race_straight/`](../examples/sprint_race_straight/) | 1.411 s, 5/5 |
 | 2 m Sprint | [`sprint-head-upright-rocm`](https://huggingface.co/spaces/pollen-robotics/microduck-arena#/r/01M8EGZDY83CFT2H7WCN30) | `examples/sprint_head_upright/model_14500` | 1.587 s, 5/5 |
 | 2 m Sprint | [`sprint-stand-rocm`](https://huggingface.co/spaces/pollen-robotics/microduck-arena#/r/01M8EE2Y3DECSJM6B6K11D) | `examples/sprint_stand/deploy` | 1.997 s, 5/5 |
-| 1.5 m Hill Climb | [`hill-race-rocm`](https://huggingface.co/spaces/pollen-robotics/microduck-arena#/r/01M8VM96BK4QDA1E5K976A) | [`examples/hill_race/`](../examples/hill_race/) | 1.409 s, 5/5 |
+| 1.5 m Hill Climb | [`hill-race-rocm`](https://huggingface.co/spaces/pollen-robotics/microduck-arena#/r/01M96CSDEJNDXDFKNR15G6) | [`examples/hill_v2/`](../examples/hill_v2/) | 1.381 s, 5/5 |
+| 1.5 m Hill Climb | [`hill-race-rocm`](https://huggingface.co/spaces/pollen-robotics/microduck-arena#/r/01M902D6MTPRGH4VMCNDK2) (prior) | [`examples/hill_race_v2/`](../examples/hill_race_v2/) (remap 1.6–2.4) | 1.394 s, 5/5 |
+| 1.5 m Hill Climb | [`hill-race-rocm`](https://huggingface.co/spaces/pollen-robotics/microduck-arena#/r/01M8VM96BK4QDA1E5K976A) (prior) | [`examples/hill_race/`](../examples/hill_race/) | 1.409 s, 5/5 |
 | 1.5 m Hill Climb | [`hill-straight-rocm`](https://huggingface.co/spaces/pollen-robotics/microduck-arena#/r/01M8EKM08NK8R31764CB5J) (prior) | `examples/sprint_straight_cmd/model_32250` | 2.048 s, 5/5 |
-| 6 m Sock Heist | [`heist-stopgo-rocm`](https://huggingface.co/spaces/pollen-robotics/microduck-arena#/r/01M8VQWBQNSAFZJG642CAD) | [`examples/heist_v2/`](../examples/heist_v2/) | 13.231 s, 5/5 |
+| 6 m Sock Heist | [`heist-stopgo-rocm`](https://huggingface.co/spaces/pollen-robotics/microduck-arena#/r/01M95T9D3642VEKP15VYJX) | [`examples/heist_race_v4/`](../examples/heist_race_v4/) (race_v2 gait, stop/go in its own race task) | 9.670 s, 5/5 |
+| 6 m Sock Heist | [`heist-stopgo-rocm`](https://huggingface.co/spaces/pollen-robotics/microduck-arena#/r/01M8VQWBQNSAFZJG642CAD) (prior) | [`examples/heist_v2/`](../examples/heist_v2/) | 13.231 s, 5/5 |
 | 6 m Sock Heist | [`heist-stopgo-rocm`](https://huggingface.co/spaces/pollen-robotics/microduck-arena#/r/01M8F0CH7QB5B3H5F6PQBT) (prior) | [`examples/heist/`](../examples/heist/) | 13.516 s, 5/5 |
 | 6 m Sock Heist | [`heist-sprint-stand-rocm`](https://huggingface.co/spaces/pollen-robotics/microduck-arena#/r/01M8EKPPSCM4S3DXNPFP3Q) | `examples/sprint_stand/deploy` | 25.268 s, 5/5 |
-| 2 m Roller Sprint | [`roller-sprint-rocm`](https://huggingface.co/spaces/pollen-robotics/microduck-arena#/r/01M8WKNWWHG84AA3HYZH74) | [`examples/roller_sprint/`](../examples/roller_sprint/) (bootstrap) | 3.527 s, 5/5 |
-| Tug of War | [`tug-rocm`](https://huggingface.co/spaces/pollen-robotics/microduck-arena#/r/01M8WV14KMXNRFARPX7PFY) | [`examples/tug/`](../examples/tug/) (hill-race gait) | +9.4 cm |
+| 2 m Roller Sprint | [`roller-sprint-rocm`](https://huggingface.co/spaces/pollen-robotics/microduck-arena#/r/01M97FG6NVDB0HCDAST41A) | [`examples/roller_v4/`](../examples/roller_v4/) (own race_v2 gait on roller keyframe) | 1.985 s, 5/5 |
+| 2 m Roller Sprint | [`roller-sprint-rocm`](https://huggingface.co/spaces/pollen-robotics/microduck-arena#/r/01M8WKNWWHG84AA3HYZH74) (prior) | [`examples/roller_sprint/`](../examples/roller_sprint/) (Hub bootstrap) | 3.527 s, 5/5 |
+| Tug of War | [`tug-rocm`](https://huggingface.co/spaces/pollen-robotics/microduck-arena#/r/01M932ZVSNFHHZN157ENQM) | [`examples/tug_v2/`](../examples/tug_v2/) (race gait, command remapped, NaN-safe) | +109.9 cm, 5/5 pit wins |
+| Tug of War | [`tug-rocm`](https://huggingface.co/spaces/pollen-robotics/microduck-arena#/r/01M8WV14KMXNRFARPX7PFY) (prior) | [`examples/tug/`](../examples/tug/) (hill-race gait) | +9.4 cm |
 | Got a Talent | [`domino-ducks`](https://huggingface.co/spaces/pollen-robotics/microduck-arena#/r/01M8VCCZYV7WCKF6Q2NZS1) | `examples/tumble/deploy` plus face-off back row | voted |
 
 The Arena's times reproduce on x86_64 Linux, so a local `arena score` here gives
@@ -104,3 +111,31 @@ Arena's submit endpoint with the Hub token.
 uv run --no-sync scripts/arena_publish.py examples/sprint_stand/deploy/policy.onnx \
   --repo <user>/microduck-sprint-stand --event sprint-2m --enter
 ```
+
+### ONNX tools and what they bought
+
+- `scripts/remap_onnx_command.py`: maps the event's command onto a policy's training
+  band. A linear remap also moves a zero command, so for the Sock Heist wrap it with
+  `scripts/compose_onnx_switch.py --move remapped.onnx --stand raw.onnx`, which keeps
+  `|cmd| < 0.01` on the unremapped policy.
+- `scripts/compose_onnx_switch.py`: one ONNX that runs one policy on a zero command and
+  another otherwise. A stand policy cannot stop the race gait within the Heist's 0.4 s,
+  so race+stand composites were caught at the first red light.
+- `scripts/onnx_sanitize.py`: NaN -> 0 and clipping on observations and targets. In a
+  Tug rating a fallen duck answering a non-finite target loses the bout as a fault
+  (-200 cm); `--action-clip 20` removes that without changing the gait.
+- `scripts/onnx_to_checkpoint.py`: an exported ONNX back to an rsl_rl checkpoint, to
+  fine-tune a public policy (it folds the normalizer's eps into the first layer).
+- `scripts/arena_speed_diag.py`: mean trunk speed of two policies on the Arena runner.
+- `scripts/tug_grid2.sh`, `scripts/race_remap_sweep.sh`: remap sweeps against
+  `arena score`; `scripts/overnight_arena.py`: a training queue that scores every
+  checkpoint and enters a gate-passing one.
+
+Arena scores move a lot between neighbouring weights (Heist 15.3 s at 17250, 9.67 s at
+17499, seeds lost one iteration later), and continued training in UniLab usually made
+them worse. The gains came from remaps, the sanitizer, sweeps, and picking checkpoints
+by Arena score (`scripts/overnight_arena.py` dense / lights / roller / improve plans).
+The roller rig needs its own home keyframe
+(`assets/robots/microduck/rollers/locomotion_task_rollers.xml`): the legs keyframe left
+its four passive wheel joints out, so every episode started from all-zero joints;
+`roller_sprint_v4` with that keyframe entered at 1.985 s.

@@ -1,0 +1,22 @@
+# @package _global_
+# Roller Sprint take 3. roller_sprint_v2 still stood still: tracking_ang_vel (weight 12,
+# inherited from the straight sprint chain) paid 11.8 of the episode reward for standing
+# on a ~0 yaw command, heading_hold 2.0 more, while progress earned 0.01. Yaw and heading
+# are cut to tie-breakers, the fall penalty softened, progress raised.
+defaults:
+  - /task/microduck_roller_sprint_v2_flat/mujoco
+  - _self_
+
+algo:
+  experiment_name: microduck_roller_sprint_v3
+  run_name: microduck_roller_sprint_v3
+
+reward:
+  tracking_ang_vel:
+    weight: 1.0
+  heading_hold:
+    weight: 0.3
+  progress_lin:
+    weight: 12.0
+  fall:
+    weight: -50.0

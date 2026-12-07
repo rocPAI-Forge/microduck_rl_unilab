@@ -1,0 +1,25 @@
+# @package _global_
+# Sock Heist v5: heist_race_v4 with the Arena's light protocol as the command. v4 drew a
+# new random speed every 1.4-3.0 s with 35% stands; the Arena holds one speed for the whole
+# run and zeroes it on a timetable (ArenaLightsCommand). Speeds span the band where the
+# race gait scores best after the Arena's 0.20-1.20 sweep.
+defaults:
+  - /task/microduck_heist_race_v4_flat/mujoco
+  - _self_
+
+algo:
+  experiment_name: microduck_heist_race_v5
+  run_name: microduck_heist_race_v5
+
+env:
+  max_episode_seconds: 20.0
+  commands:
+    twist:
+      _target_: microduck_rl_unilab.tasks.microduck.manager_terms.ArenaLightsCommandCfg
+      resampling_time_range: [1000.0, 1000.0]
+      rel_standing_envs: 0.0
+      ranges:
+        lin_vel_x: [0.8, 2.2]
+      first_red_s: [0.7, 1.0]
+      green_s: [2.1, 3.2]
+      red_s: [1.4, 2.4]

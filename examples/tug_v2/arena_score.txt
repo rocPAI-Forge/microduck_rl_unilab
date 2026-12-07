@@ -1,0 +1,6 @@
+seed 1: west pit_won   +102.0 cm at 13.94 s
+seed 2: east pit_won   +111.0 cm at 0.68 s
+seed 3: west pit_won   +111.0 cm at 43.08 s
+seed 4: east pit_won   +113.3 cm at 0.44 s
+seed 5: west pit_won   +112.1 cm at 0.52 s
+rating: 109.9 cm · replay from seed 3

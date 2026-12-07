@@ -1,0 +1,48 @@
+# @package _global_
+# Hill Climb v2: remap of hill_race onto 1.6-2.4 already scored 1.394 s (entered).
+# Resume hill_race for more speed on the 8° gravity-tilt scene. Remap Arena
+# 0.15-1.0 onto 1.6-2.4. Enter only if local score beats 1.394 s @ 5/5.
+defaults:
+  - /task/microduck_hill_race_flat/mujoco
+  - _self_
+
+algo:
+  max_iterations: 2500
+  save_interval: 250
+  experiment_name: microduck_hill_race_v2
+  run_name: microduck_hill_race_v2
+
+env:
+  commands:
+    twist:
+      rel_standing_envs: 0.0
+      rel_forward_envs: 0.0
+      ranges:
+        lin_vel_x: [1.6, 2.4]
+        lin_vel_y: [-0.02, 0.02]
+        ang_vel_z: [-0.05, 0.05]
+  curriculum:
+    spawn_progress_weight: null
+    heading_abs_weight: null
+
+reward:
+  tracking_lin_vel:
+    weight: 0.5
+    params: {std: 0.45, command_name: twist}
+  forward_progress:
+    weight: 8.0
+    params:
+      speed_cap: 3.0
+  spawn_progress:
+    weight: 8.0
+    params:
+      speed_cap: 3.0
+  heading_abs:
+    weight: -1.2
+  cross_track:
+    weight: -1.3
+  straightness:
+    weight: -0.7
+  fall:
+    func: unilab.envs.mdp.is_terminated
+    weight: -300.0

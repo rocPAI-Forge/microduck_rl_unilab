@@ -1,0 +1,63 @@
+# @package _global_
+# Microduck Arena `sprint-2m` v3: resume race_v2 with a higher command band
+# and raise the progress reward caps that still saturated at 1.6 m/s in the
+# straightspeed inheritance (the main reason remapped 1.8-2.4 training still
+# only ran ~1.4 m/s on the board). Lane-hold costs stay strong so 5/5 holds.
+# Export remaps Arena 0.20-1.20 onto 2.0-2.8. Only enter if local score beats
+# 1.403 s at 5/5.
+defaults:
+  - /task/microduck_sprint_race_v2_flat/mujoco
+  - _self_
+
+algo:
+  max_iterations: 3000
+  save_interval: 250
+  experiment_name: microduck_sprint_race_v3
+  run_name: microduck_sprint_race_v3
+
+env:
+  commands:
+    twist:
+      rel_standing_envs: 0.0
+      rel_forward_envs: 0.0
+      ranges:
+        lin_vel_x: [2.0, 2.8]
+        lin_vel_y: [-0.02, 0.02]
+        ang_vel_z: [-0.05, 0.05]
+  curriculum:
+    spawn_progress_weight: null
+    heading_abs_weight: null
+
+reward:
+  tracking_lin_vel:
+    weight: 1.0
+    params: {std: 0.5, command_name: twist}
+  forward_progress:
+    weight: 6.0
+    params:
+      speed_cap: 3.2
+  spawn_progress:
+    weight: 6.0
+    params:
+      speed_cap: 3.2
+  heading_abs:
+    weight: -1.2
+  cross_track:
+    weight: -1.3
+  straightness:
+    weight: -0.7
+  fall:
+    func: unilab.envs.mdp.is_terminated
+    weight: -300.0
+  head_pose_tracking:
+    weight: 0.0
+  head_upright:
+    weight: 0.0
+  head_facing_abs:
+    weight: 0.0
+  head_pitch_band:
+    weight: 0.0
+  head_roll_band:
+    weight: 0.0
+  head_tilt_excess:
+    weight: 0.0

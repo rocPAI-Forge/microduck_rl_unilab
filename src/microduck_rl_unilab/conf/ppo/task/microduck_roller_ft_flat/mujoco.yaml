@@ -1,0 +1,24 @@
+# @package _global_
+# Roller Sprint fine-tune: start from cdeplanne/microduck-roller (public, converted with
+# scripts/onnx_to_checkpoint.py), which already rolls (3.5 s on the board). Commands stay
+# on the Arena's own scale (sweep 0.30-2.00, no remap); command_progress and progress pay
+# for rolling faster than its ~0.6 m/s.
+defaults:
+  - /task/microduck_roller_sprint_v3_flat/mujoco
+  - _self_
+
+algo:
+  max_iterations: 2500
+  save_interval: 250
+  experiment_name: microduck_roller_ft
+  run_name: microduck_roller_ft
+  algorithm:
+    learning_rate: 5.0e-5
+
+env:
+  scene:
+    fragment_files: [assets/robots/microduck/rollers/locomotion_task_rollers.xml]
+  commands:
+    twist:
+      ranges:
+        lin_vel_x: [0.6, 2.0]
