@@ -303,6 +303,22 @@ def lights_plan() -> list[Job]:
     ]
 
 
+def roller_plan() -> list[Job]:
+    """Roller trained from our own race gait with the roller rig's home keyframe.
+
+    The board ignores our copied entry, so any own roller that finishes every seed puts
+    the event on the board: the gate starts at the time limit and then tracks our entry.
+    """
+    state = load_state()
+    if state["roller-sprint-2m"] == 3.506:
+        state["roller-sprint-2m"] = 40.0
+        save_state(state)
+    return [
+        Job("roller_v4", "microduck_roller_sprint_v4_flat", "roller-sprint-2m", REPO / "examples/sprint_race_v2",
+            14500, 3000, note="ROCm roller_sprint_v4: race_v2 walking gait trained on the roller rig"),
+    ]
+
+
 def run_plan(jobs: list[Job], deadline: dt.datetime) -> None:
     for job in jobs:
         if dt.datetime.now() > deadline - dt.timedelta(minutes=40):
@@ -320,13 +336,13 @@ def run_plan(jobs: list[Job], deadline: dt.datetime) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--deadline", default="07:30", help="HH:MM, next occurrence")
-    parser.add_argument("--plan", choices=("overnight", "dense", "lights"), default="overnight")
+    parser.add_argument("--plan", choices=("overnight", "dense", "lights", "roller"), default="overnight")
     parser.add_argument("--after", default=None, help="systemd --user unit to wait for before starting")
     args = parser.parse_args()
     if args.after:
         while subprocess.run(["systemctl", "--user", "is-active", "--quiet", args.after]).returncode == 0:
             time.sleep(60)
-    if args.plan in ("dense", "lights"):
+    if args.plan in ("dense", "lights", "roller"):
         now = dt.datetime.now()
         hh, mm = map(int, args.deadline.split(":"))
         deadline = now.replace(hour=hh, minute=mm, second=0, microsecond=0)
@@ -337,7 +353,8 @@ def main() -> None:
                     "Dense checkpoints, each scored on the Arena runner; a gate-passing best (strictly "
                     "better, 5/5, identical on a second run) is entered.\n\n")
         log(f"{args.plan} plan start; deadline {deadline}; board {load_state()}")
-        run_plan(dense_plan() if args.plan == "dense" else lights_plan(), deadline)
+        plans = {"dense": dense_plan, "lights": lights_plan, "roller": roller_plan}
+        run_plan(plans[args.plan](), deadline)
         return
     now = dt.datetime.now()
     hh, mm = map(int, args.deadline.split(":"))

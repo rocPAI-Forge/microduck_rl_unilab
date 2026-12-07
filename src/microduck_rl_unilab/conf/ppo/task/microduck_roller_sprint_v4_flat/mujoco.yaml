@@ -1,0 +1,22 @@
+# @package _global_
+# Roller Sprint take 4: roller_sprint_v3's rewards with the roller rig's own home keyframe.
+# v1-v3 loaded the legs keyframe, which leaves out the four passive wheel joints, so every
+# episode started from all-zero joints and fell. Commands are on the Arena's own scale
+# (sweep 0.30-2.00), so the export needs no remap.
+defaults:
+  - /task/microduck_roller_sprint_v3_flat/mujoco
+  - _self_
+
+algo:
+  max_iterations: 3000
+  save_interval: 25
+  experiment_name: microduck_roller_sprint_v4
+  run_name: microduck_roller_sprint_v4
+
+env:
+  scene:
+    fragment_files: [assets/robots/microduck/rollers/locomotion_task_rollers.xml]
+  commands:
+    twist:
+      ranges:
+        lin_vel_x: [0.3, 2.0]
