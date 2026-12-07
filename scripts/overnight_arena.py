@@ -319,6 +319,23 @@ def roller_plan() -> list[Job]:
     ]
 
 
+def improve_plan() -> list[Job]:
+    """Continue from entered peaks: roller first, then another sprint/heist dense pick."""
+    every = lambda n: [f"algo.save_interval={n}"]  # noqa: E731
+    return [
+        Job("roller_v5", "microduck_roller_sprint_v4_flat", "roller-sprint-2m",
+            REPO / "examples/roller_v4", 15025, 3000,
+            note="ROCm roller_v5: continue roller_v4 peak with dense Arena pick", extra=every(25)),
+        Job("dense_sprint2", "microduck_sprint_race_v4_flat", "sprint-2m",
+            REPO / "examples/dense_sprint", 14725, 2000,
+            remap=(0.2, 1.2, 2.2, 3.0),
+            note="ROCm dense_sprint2: continue 1.354 s peak with dense Arena pick", extra=every(25)),
+        Job("dense_heist2", "microduck_heist_race_v4_flat", "sock-heist-6m",
+            REPO / "examples/sprint_race_v2", 14500, 3000,
+            note="ROCm dense_heist2: fresh heist_race_v4 dense Arena pick", extra=every(25)),
+    ]
+
+
 def run_plan(jobs: list[Job], deadline: dt.datetime) -> None:
     for job in jobs:
         if dt.datetime.now() > deadline - dt.timedelta(minutes=40):
@@ -336,24 +353,26 @@ def run_plan(jobs: list[Job], deadline: dt.datetime) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--deadline", default="07:30", help="HH:MM, next occurrence")
-    parser.add_argument("--plan", choices=("overnight", "dense", "lights", "roller"), default="overnight")
+    parser.add_argument("--plan", choices=("overnight", "dense", "lights", "roller", "improve"),
+                        default="overnight")
     parser.add_argument("--after", default=None, help="systemd --user unit to wait for before starting")
     args = parser.parse_args()
     if args.after:
         while subprocess.run(["systemctl", "--user", "is-active", "--quiet", args.after]).returncode == 0:
             time.sleep(60)
-    if args.plan in ("dense", "lights", "roller"):
+    if args.plan in ("dense", "lights", "roller", "improve"):
         now = dt.datetime.now()
         hh, mm = map(int, args.deadline.split(":"))
         deadline = now.replace(hour=hh, minute=mm, second=0, microsecond=0)
         if deadline <= now:
             deadline += dt.timedelta(days=1)
-        with open(SUMMARY, "a" if args.after else "w") as f:
+        mode = "a" if args.after or args.plan == "improve" or SUMMARY.exists() else "w"
+        with open(SUMMARY, mode) as f:
             f.write(f"\n# {args.plan} plan ({now:%Y-%m-%d %H:%M} → {deadline:%H:%M})\n\n"
                     "Dense checkpoints, each scored on the Arena runner; a gate-passing best (strictly "
                     "better, 5/5, identical on a second run) is entered.\n\n")
         log(f"{args.plan} plan start; deadline {deadline}; board {load_state()}")
-        plans = {"dense": dense_plan, "lights": lights_plan, "roller": roller_plan}
+        plans = {"dense": dense_plan, "lights": lights_plan, "roller": roller_plan, "improve": improve_plan}
         run_plan(plans[args.plan](), deadline)
         return
     now = dt.datetime.now()

@@ -10,7 +10,8 @@ loads there unchanged.
 
 | Event | Entry | Policy | Score |
 |---|---|---|---|
-| 2 m Sprint | [`sprint-race-straight-rocm`](https://huggingface.co/spaces/pollen-robotics/microduck-arena#/r/01M901WQAN76QJ1ATHGQKE) | [`examples/sprint_race_v4/`](../examples/sprint_race_v4/) (race_v2 remapped 2.2–3.0) | 1.384 s, 5/5 |
+| 2 m Sprint | [`sprint-race-straight-rocm`](https://huggingface.co/spaces/pollen-robotics/microduck-arena#/r/01M975RYXDWMFM1K8YXWJ3) | [`examples/dense_sprint/`](../examples/dense_sprint/) (v4 dense pick, remapped 2.2–3.0) | 1.354 s, 5/5 |
+| 2 m Sprint | [`sprint-race-straight-rocm`](https://huggingface.co/spaces/pollen-robotics/microduck-arena#/r/01M901WQAN76QJ1ATHGQKE) (prior) | [`examples/sprint_race_v4/`](../examples/sprint_race_v4/) (race_v2 remapped 2.2–3.0) | 1.384 s, 5/5 |
 | 2 m Sprint | [`sprint-race-straight-rocm`](https://huggingface.co/spaces/pollen-robotics/microduck-arena#/r/01M8VVJ9EBMFV602GZ5Y98) (prior) | [`examples/sprint_race_v2/`](../examples/sprint_race_v2/) | 1.403 s, 5/5 |
 | 2 m Sprint | [`sprint-race-straight-rocm`](https://huggingface.co/spaces/pollen-robotics/microduck-arena#/r/01M8EW74ZW0J4SBM9WW2CT) (prior) | [`examples/sprint_race_straight/`](../examples/sprint_race_straight/) | 1.411 s, 5/5 |
 | 2 m Sprint | [`sprint-head-upright-rocm`](https://huggingface.co/spaces/pollen-robotics/microduck-arena#/r/01M8EGZDY83CFT2H7WCN30) | `examples/sprint_head_upright/model_14500` | 1.587 s, 5/5 |
@@ -23,7 +24,8 @@ loads there unchanged.
 | 6 m Sock Heist | [`heist-stopgo-rocm`](https://huggingface.co/spaces/pollen-robotics/microduck-arena#/r/01M8VQWBQNSAFZJG642CAD) (prior) | [`examples/heist_v2/`](../examples/heist_v2/) | 13.231 s, 5/5 |
 | 6 m Sock Heist | [`heist-stopgo-rocm`](https://huggingface.co/spaces/pollen-robotics/microduck-arena#/r/01M8F0CH7QB5B3H5F6PQBT) (prior) | [`examples/heist/`](../examples/heist/) | 13.516 s, 5/5 |
 | 6 m Sock Heist | [`heist-sprint-stand-rocm`](https://huggingface.co/spaces/pollen-robotics/microduck-arena#/r/01M8EKPPSCM4S3DXNPFP3Q) | `examples/sprint_stand/deploy` | 25.268 s, 5/5 |
-| 2 m Roller Sprint | [`roller-sprint-rocm`](https://huggingface.co/spaces/pollen-robotics/microduck-arena#/r/01M8WKNWWHG84AA3HYZH74) | [`examples/roller_sprint/`](../examples/roller_sprint/) (bootstrap) | 3.527 s, 5/5 |
+| 2 m Roller Sprint | [`roller-sprint-rocm`](https://huggingface.co/spaces/pollen-robotics/microduck-arena#/r/01M97FG6NVDB0HCDAST41A) | [`examples/roller_v4/`](../examples/roller_v4/) (own race_v2 gait on roller keyframe) | 1.985 s, 5/5 |
+| 2 m Roller Sprint | [`roller-sprint-rocm`](https://huggingface.co/spaces/pollen-robotics/microduck-arena#/r/01M8WKNWWHG84AA3HYZH74) (prior) | [`examples/roller_sprint/`](../examples/roller_sprint/) (Hub bootstrap) | 3.527 s, 5/5 |
 | Tug of War | [`tug-rocm`](https://huggingface.co/spaces/pollen-robotics/microduck-arena#/r/01M932ZVSNFHHZN157ENQM) | [`examples/tug_v2/`](../examples/tug_v2/) (race gait, command remapped, NaN-safe) | +109.9 cm, 5/5 pit wins |
 | Tug of War | [`tug-rocm`](https://huggingface.co/spaces/pollen-robotics/microduck-arena#/r/01M8WV14KMXNRFARPX7PFY) (prior) | [`examples/tug/`](../examples/tug/) (hill-race gait) | +9.4 cm |
 | Got a Talent | [`domino-ducks`](https://huggingface.co/spaces/pollen-robotics/microduck-arena#/r/01M8VCCZYV7WCKF6Q2NZS1) | `examples/tumble/deploy` plus face-off back row | voted |
@@ -132,6 +134,8 @@ uv run --no-sync scripts/arena_publish.py examples/sprint_stand/deploy/policy.on
 Arena scores move a lot between neighbouring weights (Heist 15.3 s at 17250, 9.67 s at
 17499, seeds lost one iteration later), and continued training in UniLab usually made
 them worse. The gains came from remaps, the sanitizer, sweeps, and picking checkpoints
-by Arena score. The roller rig needs its own home keyframe
+by Arena score (`scripts/overnight_arena.py` dense / lights / roller / improve plans).
+The roller rig needs its own home keyframe
 (`assets/robots/microduck/rollers/locomotion_task_rollers.xml`): the legs keyframe left
-its four passive wheel joints out, so every episode started from all-zero joints.
+its four passive wheel joints out, so every episode started from all-zero joints;
+`roller_sprint_v4` with that keyframe entered at 1.985 s.

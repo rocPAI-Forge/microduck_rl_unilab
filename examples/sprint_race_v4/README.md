@@ -8,10 +8,11 @@ Resume of [`../sprint_race_v2/`](../sprint_race_v2/) after v3 failed the
 - `stride_cap` 0.10 → **0.18**, thigh swing cap 50° → **75°**
 - light `air_time`, weaker `action_rate` / `upright`
 
-Remap Arena 0.20–1.20 onto 2.2–3.0. The race_v2 weights under this remap already
-score **1.384 s @ 5/5** and are entered as
-[`sprint-race-straight-rocm`](https://huggingface.co/spaces/pollen-robotics/microduck-arena#/r/01M901WQAN76QJ1ATHGQKE)
-(`examples/sprint_race_v4/deploy/`).
+Remap Arena 0.20–1.20 onto 2.2–3.0. The race_v2 weights under this remap scored
+**1.384 s @ 5/5**
+([`01M901WQAN76QJ1ATHGQKE`](https://huggingface.co/spaces/pollen-robotics/microduck-arena#/r/01M901WQAN76QJ1ATHGQKE)).
+A later dense Arena pick of the same task beat that:
+[`../dense_sprint/`](../dense_sprint/) at **1.354 s**.
 
 ## Train
 
