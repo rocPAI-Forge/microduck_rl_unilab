@@ -59,6 +59,8 @@ https://huggingface.co/alexhegit/microduck-policies/resolve/main/policies/{id}/{
 | [`roulade-xl330-unilab-v1`](https://huggingface.co/alexhegit/microduck-policies/tree/main/policies/roulade-xl330-unilab-v1) | 前滚翻 | [`examples/roulade/`](../examples/roulade/) | [`microduck-roulade`](https://huggingface.co/alexhegit/microduck-roulade) |
 | [`domino-ducks-xl330-unilab-v1`](https://huggingface.co/alexhegit/microduck-policies/tree/main/policies/domino-ducks-xl330-unilab-v1) | Got a Talent | [`examples/tumble/`](../examples/tumble/) | [`microduck-domino-ducks`](https://huggingface.co/alexhegit/microduck-domino-ducks) |
 | [`pirouette-soloist-xl330-unilab-v1`](https://huggingface.co/alexhegit/microduck-policies/tree/main/policies/pirouette-soloist-xl330-unilab-v1) | Got a Talent 合成策略（站立 + 两个旋转） | [`examples/pirouette_troupe/`](../examples/pirouette_troupe/) | [`microduck-pirouette-soloist`](https://huggingface.co/alexhegit/microduck-pirouette-soloist) |
+| [`hill-dense-xl330-unilab-v1`](https://huggingface.co/alexhegit/microduck-policies/tree/main/policies/hill-dense-xl330-unilab-v1) | Arena 爬坡，1.389 s | [`examples/dense_hill/`](../examples/dense_hill/) | — |
+| [`sprint-cont-xl330-unilab-v1`](https://huggingface.co/alexhegit/microduck-policies/tree/main/policies/sprint-cont-xl330-unilab-v1) | Arena sprint-2m，1.398 s | [`examples/sprint_v4/`](../examples/sprint_v4/) | — |
 
 来源列按 SHA-256 与各目录的 `deploy/policy.onnx` 核对过。
 

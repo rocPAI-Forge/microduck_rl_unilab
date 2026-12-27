@@ -170,8 +170,12 @@ it only archives.
   their commits.
 
 Checked without submitting: the Arena's own `fetch_policy` resolves collection paths for
-the sprint, hill, heist, roller and tug events. No entry has been submitted by
-collection path yet.
+the sprint, hill, heist, roller and tug events. The first entries submitted by
+collection path, on 2026-12-27:
+[`hill-dense-xl330-unilab-v1`](https://huggingface.co/spaces/pollen-robotics/microduck-arena#/r/01MAVGN10XXW5HYXBRGT5S)
+(1.389 s, 5/5) and
+[`sprint-cont-xl330-unilab-v1`](https://huggingface.co/spaces/pollen-robotics/microduck-arena#/r/01MAVGQXRA1PS1GV86SKE2)
+(1.398 s, 5/5).
 
 ### ONNX tools and what they bought
 
