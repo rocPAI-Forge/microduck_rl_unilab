@@ -17,6 +17,13 @@ train_*.log
 # Stilt stages written by scripts/make_stilt_robot.py
 assets/robots/microduck/generated/
 
+# MuJoCo / script scratch scenes
+assets/robots/microduck/tmp*.xml
+assets/robots/microduck/rollers/tmp*.xml
+
+# One-off publish chatter
+**/publish.log
+
 # TorchScript copies written by scripts/export_policy.py; not needed onboard
 examples/*/deploy*/policy.pt
 
