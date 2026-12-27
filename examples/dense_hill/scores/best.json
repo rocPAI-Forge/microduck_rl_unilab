@@ -1,0 +1,5 @@
+{
+  "score": 1.389,
+  "checkpoint": "/home/amd/Repo/microduck_rl_unilab/logs/rsl_rl_ppo/MicroduckSprintFlat/2026-12-07_08-10-11_mujoco/model_14250.pt",
+  "score_file": "/home/amd/Repo/microduck_rl_unilab/examples/dense_hill/scores/score_14250.txt"
+}

@@ -1,0 +1,5 @@
+{
+  "score": 11.149,
+  "checkpoint": "/home/amd/Repo/microduck_rl_unilab/logs/rsl_rl_ppo/MicroduckSprintFlat/2026-12-07_07-40-23_mujoco/model_17675.pt",
+  "score_file": "/home/amd/Repo/microduck_rl_unilab/examples/dense_heist_17000/scores/score_17675.txt"
+}

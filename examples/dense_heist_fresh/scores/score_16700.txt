@@ -1,0 +1,31 @@
+sweep 21 commanded speeds 0.20–1.20 m/s
+   0.20 m/s  timeout at 0.00m
+   0.25 m/s  timeout at -0.00m
+   0.30 m/s  caught at 0.27m
+   0.35 m/s  caught at 0.04m
+   0.40 m/s  caught at 0.21m
+   0.45 m/s  timeout at 0.64m
+   0.50 m/s  timeout at 2.05m
+   0.55 m/s  caught at 0.49m
+   0.60 m/s  12.74s
+   0.65 m/s  12.71s
+   0.70 m/s  timeout at 1.17m
+   0.75 m/s  9.69s
+   0.80 m/s  9.23s
+   0.85 m/s  9.27s
+   0.90 m/s  caught at 3.36m
+   0.95 m/s  8.83s
+   1.00 m/s  8.90s
+   1.05 m/s  8.76s
+   1.10 m/s  8.63s
+   1.15 m/s  8.59s
+   1.20 m/s  8.62s
+
+scored at 1.20 m/s
+seed 1: finish   8.62s
+seed 2: caught   —
+seed 3: caught   —
+seed 4: finish   8.99s
+seed 5: caught   —
+
+score 27.521s · 2/5 finished · replay from seed 1

@@ -1,0 +1,5 @@
+{
+  "score": 1.398,
+  "checkpoint": "/home/amd/Repo/microduck_rl_unilab/logs/rsl_rl_ppo/MicroduckSprintFlat/2026-12-07_01-03-58_mujoco/model_16500.pt",
+  "score_file": "/home/amd/Repo/microduck_rl_unilab/examples/sprint_v4/scores/score_16500.txt"
+}
