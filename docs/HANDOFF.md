@@ -12,7 +12,7 @@ Conversation history: `~/DATA/agent-history/89eba420-67db-41e7-b201-b7eaf3029b16
   [`docs/POLICIES_HUB.zh.md`](POLICIES_HUB.zh.md).
 - Legacy one-policy repos (`alexhegit/microduck-*-rocm`, etc.) remain for Arena
   leaderboard pins; treat them as mirrors. Publish flow (Arena + archive):
-  [`docs/ARENA.md`](ARENA.md#publish-two-tracks).
+  [`docs/ARENA.md`](ARENA.md#publish).
 
 ## Environment on AIG-PM
 
@@ -66,7 +66,7 @@ Conversation history: `~/DATA/agent-history/89eba420-67db-41e7-b201-b7eaf3029b16
 cd /DATA/Repo/MicroDuck/microduck-arena && .venv/bin/arena score ../microduck_rl_unilab/examples/<tag>/deploy/policy.onnx --event sprint-2m
 
 # Publish (no entry) / publish and enter
-cd /DATA/Repo/MicroDuck/microduck_rl_unilab && uv run --no-sync scripts/arena_publish.py <onnx> --repo <user>/<name> --event <event> --name <name> [--enter]
+cd /DATA/Repo/MicroDuck/microduck_rl_unilab && uv run --no-sync scripts/arena_publish.py <onnx> --policy-id <stem>-xl330-unilab-vN --event <event> [--enter] [--dry-run]
 
 # Overnight queue (plans: overnight | dense | lights | roller | improve | night)
 systemd-run --user --unit=arena-<x> --collect --working-directory="$(pwd)" \

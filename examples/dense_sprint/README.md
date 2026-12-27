@@ -8,7 +8,7 @@ Entry
 ([`arena_score.txt`](arena_score.txt)). Best weight: `model_14725`.
 
 
-**Archive:** [`sprint-race-straight-xl330-unilab-v1`](https://huggingface.co/alexhegit/microduck-policies/tree/main/policies/sprint-race-straight-xl330-unilab-v1) (board lineage; related pick also [`sprint-dense2-xl330-unilab-v1`](https://huggingface.co/alexhegit/microduck-policies/tree/main/policies/sprint-dense2-xl330-unilab-v1)) — index [`docs/POLICIES_HUB.md`](../../docs/POLICIES_HUB.md).
+**Archive:** not in the collection. The weights are `deploy/policy.onnx` here, also at [`sprint-race-straight-rocm@8b9180e2`](https://huggingface.co/alexhegit/microduck-sprint-race-straight-rocm/tree/8b9180e2). Current policy of this line: [`sprint-race-straight-xl330-unilab-v1`](https://huggingface.co/alexhegit/microduck-policies/tree/main/policies/sprint-race-straight-xl330-unilab-v1) — index [`docs/POLICIES_HUB.md`](../../docs/POLICIES_HUB.md).
 UniLab mean_vx barely moved; neighbouring checkpoints differ by tens of ms on
 the Arena runner, so the gain is from picking by `arena score`, not from a new
 reward design.

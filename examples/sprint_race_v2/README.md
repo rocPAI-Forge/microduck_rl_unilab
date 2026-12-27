@@ -7,7 +7,7 @@ m/s, stronger heading/cross-track). Arena entry updates
 ([`arena_score.txt`](arena_score.txt)), down from 1.411 s.
 
 
-**Archive:** [`sprint-race-straight-xl330-unilab-v1`](https://huggingface.co/alexhegit/microduck-policies/tree/main/policies/sprint-race-straight-xl330-unilab-v1) — index [`docs/POLICIES_HUB.md`](../../docs/POLICIES_HUB.md).
+**Archive:** [`sprint-race-straight-xl330-unilab-v2`](https://huggingface.co/alexhegit/microduck-policies/tree/main/policies/sprint-race-straight-xl330-unilab-v2) (same bytes as `deploy/policy.onnx`) — index [`docs/POLICIES_HUB.md`](../../docs/POLICIES_HUB.md). [`sprint-race-straight-xl330-unilab-v1`](https://huggingface.co/alexhegit/microduck-policies/tree/main/policies/sprint-race-straight-xl330-unilab-v1) is a later, faster policy.
 `deploy/policy.onnx` remaps Arena 0.20–1.20 onto 1.8–2.4.
 
 ## Train / score

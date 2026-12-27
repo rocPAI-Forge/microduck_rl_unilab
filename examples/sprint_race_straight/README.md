@@ -8,7 +8,7 @@ head terms off (`microduck_sprint_race_straight_flat`). Arena entry
 ([`arena_score.txt`](arena_score.txt)).
 
 
-**Archive:** [`sprint-race-straight-xl330-unilab-v1`](https://huggingface.co/alexhegit/microduck-policies/tree/main/policies/sprint-race-straight-xl330-unilab-v1) — index [`docs/POLICIES_HUB.md`](../../docs/POLICIES_HUB.md).
+**Archive:** not in the collection. The weights are `deploy/policy.onnx` here, also at [`sprint-race-straight@b21a88fb`](https://huggingface.co/alexhegit/microduck-sprint-race-straight/tree/b21a88fb). Current policy of this line: [`sprint-race-straight-xl330-unilab-v1`](https://huggingface.co/alexhegit/microduck-policies/tree/main/policies/sprint-race-straight-xl330-unilab-v1) — index [`docs/POLICIES_HUB.md`](../../docs/POLICIES_HUB.md).
 `sprint_speed_1p68` itself finishes in 1.42 s when it stays straight, but in
 the Arena's 0.8 m lane it turned into the wall on 3 of 5 starts.
 

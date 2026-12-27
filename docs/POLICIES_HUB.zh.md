@@ -38,28 +38,30 @@ https://huggingface.co/alexhegit/microduck-policies/resolve/main/policies/{id}/{
 
 下表策略主要在本仓库 `microduck_rl_unilab` 中训练/导出，电机字段为 `xl330`。
 
-| 合集 ID | 用途 | 本仓来源（常见） | 旧 Hub 镜像 |
+| 合集 ID | 用途 | 本仓来源（SHA-256 一致） | 旧 Hub 镜像 |
 |---|---|---|---|
-| [`sprint-dense2-xl330-unilab-v1`](https://huggingface.co/alexhegit/microduck-policies/tree/main/policies/sprint-dense2-xl330-unilab-v1) | Arena sprint-2m | [`examples/dense_sprint/`](../examples/dense_sprint/) | [`microduck-sprint-dense2-rocm`](https://huggingface.co/alexhegit/microduck-sprint-dense2-rocm) |
-| [`sprint-race-straight-xl330-unilab-v1`](https://huggingface.co/alexhegit/microduck-policies/tree/main/policies/sprint-race-straight-xl330-unilab-v1) | Arena sprint（`-rocm` 权重） | [`examples/sprint_race_straight/`](../examples/sprint_race_straight/) 等 | [`microduck-sprint-race-straight-rocm`](https://huggingface.co/alexhegit/microduck-sprint-race-straight-rocm) |
-| [`sprint-race-straight-xl330-unilab-v2`](https://huggingface.co/alexhegit/microduck-policies/tree/main/policies/sprint-race-straight-xl330-unilab-v2) | 另一份 sprint 权重 | 同系列 | [`microduck-sprint-race-straight`](https://huggingface.co/alexhegit/microduck-sprint-race-straight) |
-| [`sprint-straight-cmd-xl330-unilab-v1`](https://huggingface.co/alexhegit/microduck-policies/tree/main/policies/sprint-straight-cmd-xl330-unilab-v1) | 速度可控冲刺 | [`examples/sprint_straight_cmd/`](../examples/sprint_straight_cmd/) | [`microduck-sprint-straight-cmd`](https://huggingface.co/alexhegit/microduck-sprint-straight-cmd) |
+| [`sprint-dense2-xl330-unilab-v1`](https://huggingface.co/alexhegit/microduck-policies/tree/main/policies/sprint-dense2-xl330-unilab-v1) | Arena sprint-2m | `dense_sprint2`（未入库） | [`microduck-sprint-dense2-rocm`](https://huggingface.co/alexhegit/microduck-sprint-dense2-rocm) |
+| [`sprint-race-straight-xl330-unilab-v1`](https://huggingface.co/alexhegit/microduck-policies/tree/main/policies/sprint-race-straight-xl330-unilab-v1) | Arena sprint（`-rocm` 权重） | `dense_sprint3`（未入库） | [`microduck-sprint-race-straight-rocm`](https://huggingface.co/alexhegit/microduck-sprint-race-straight-rocm) |
+| [`sprint-race-straight-xl330-unilab-v2`](https://huggingface.co/alexhegit/microduck-policies/tree/main/policies/sprint-race-straight-xl330-unilab-v2) | Arena sprint，早于 v1 | [`examples/sprint_race_v2/`](../examples/sprint_race_v2/) | [`microduck-sprint-race-straight`](https://huggingface.co/alexhegit/microduck-sprint-race-straight) |
+| [`sprint-straight-cmd-xl330-unilab-v1`](https://huggingface.co/alexhegit/microduck-policies/tree/main/policies/sprint-straight-cmd-xl330-unilab-v1) | 速度可控冲刺 | [`examples/sprint_straight_cmd/`](../examples/sprint_straight_cmd/)（仓内无 ONNX） | [`microduck-sprint-straight-cmd`](https://huggingface.co/alexhegit/microduck-sprint-straight-cmd) |
 | [`sprint-stand-xl330-unilab-v1`](https://huggingface.co/alexhegit/microduck-policies/tree/main/policies/sprint-stand-xl330-unilab-v1) | 行走 + 原地站立 | [`examples/sprint_stand/`](../examples/sprint_stand/) | [`microduck-sprint-stand`](https://huggingface.co/alexhegit/microduck-sprint-stand) |
-| [`sprint-head-upright-xl330-unilab-v1`](https://huggingface.co/alexhegit/microduck-policies/tree/main/policies/sprint-head-upright-xl330-unilab-v1) | 收头冲刺 | [`examples/sprint_head_upright/`](../examples/sprint_head_upright/) | [`microduck-sprint-head-upright`](https://huggingface.co/alexhegit/microduck-sprint-head-upright) |
-| [`hill-dense2-xl330-unilab-v1`](https://huggingface.co/alexhegit/microduck-policies/tree/main/policies/hill-dense2-xl330-unilab-v1) | Arena 爬坡 | [`examples/dense_hill/`](../examples/dense_hill/) 等 | [`microduck-hill-dense2-rocm`](https://huggingface.co/alexhegit/microduck-hill-dense2-rocm) |
-| [`hill-race-xl330-unilab-v1`](https://huggingface.co/alexhegit/microduck-policies/tree/main/policies/hill-race-xl330-unilab-v1) | Arena 爬坡（`-rocm`） | [`examples/hill_race/`](../examples/hill_race/)、[`hill_v2/`](../examples/hill_v2/) | [`microduck-hill-race-rocm`](https://huggingface.co/alexhegit/microduck-hill-race-rocm) |
-| [`hill-race-xl330-unilab-v2`](https://huggingface.co/alexhegit/microduck-policies/tree/main/policies/hill-race-xl330-unilab-v2) | 另一份 hill 权重 | 同系列 | [`microduck-hill-race`](https://huggingface.co/alexhegit/microduck-hill-race) |
-| [`heist-xl330-unilab-v1`](https://huggingface.co/alexhegit/microduck-policies/tree/main/policies/heist-xl330-unilab-v1) | Sock Heist | [`examples/heist/`](../examples/heist/) | [`microduck-heist`](https://huggingface.co/alexhegit/microduck-heist) |
-| [`heist-stopgo-xl330-unilab-v1`](https://huggingface.co/alexhegit/microduck-policies/tree/main/policies/heist-stopgo-xl330-unilab-v1) | Heist 停走 | [`examples/heist_v2/`](../examples/heist_v2/) 等 | [`microduck-heist-stopgo-rocm`](https://huggingface.co/alexhegit/microduck-heist-stopgo-rocm) |
-| [`heist-peak-hunt-xl330-unilab-v1`](https://huggingface.co/alexhegit/microduck-policies/tree/main/policies/heist-peak-hunt-xl330-unilab-v1) | Heist peak-hunt | [`examples/heist_peak_hunt/`](../examples/heist_peak_hunt/) | [`microduck-heist-peak-hunt-rocm`](https://huggingface.co/alexhegit/microduck-heist-peak-hunt-rocm) |
-| [`roller-sprint-xl330-unilab-v1`](https://huggingface.co/alexhegit/microduck-policies/tree/main/policies/roller-sprint-xl330-unilab-v1) | 轮式冲刺 | [`examples/roller_sprint/`](../examples/roller_sprint/)、[`roller_v4/`](../examples/roller_v4/) | [`microduck-roller-sprint`](https://huggingface.co/alexhegit/microduck-roller-sprint) |
-| [`tug-xl330-unilab-v1`](https://huggingface.co/alexhegit/microduck-policies/tree/main/policies/tug-xl330-unilab-v1) | 拔河（`-rocm`） | [`examples/tug/`](../examples/tug/)、[`tug_v2/`](../examples/tug_v2/) | [`microduck-tug-rocm`](https://huggingface.co/alexhegit/microduck-tug-rocm) |
-| [`tug-xl330-unilab-v2`](https://huggingface.co/alexhegit/microduck-policies/tree/main/policies/tug-xl330-unilab-v2) | 另一份 tug 权重 | 同系列 | [`microduck-tug`](https://huggingface.co/alexhegit/microduck-tug) |
+| [`sprint-head-upright-xl330-unilab-v1`](https://huggingface.co/alexhegit/microduck-policies/tree/main/policies/sprint-head-upright-xl330-unilab-v1) | 收头冲刺 | [`examples/sprint_head_upright/`](../examples/sprint_head_upright/)（仓内无 ONNX） | [`microduck-sprint-head-upright`](https://huggingface.co/alexhegit/microduck-sprint-head-upright) |
+| [`hill-dense2-xl330-unilab-v1`](https://huggingface.co/alexhegit/microduck-policies/tree/main/policies/hill-dense2-xl330-unilab-v1) | Arena 爬坡 | `dense_hill2`（未入库） | [`microduck-hill-dense2-rocm`](https://huggingface.co/alexhegit/microduck-hill-dense2-rocm) |
+| [`hill-race-xl330-unilab-v1`](https://huggingface.co/alexhegit/microduck-policies/tree/main/policies/hill-race-xl330-unilab-v1) | Arena 爬坡（`-rocm`） | [`examples/hill_v2/`](../examples/hill_v2/) | [`microduck-hill-race-rocm`](https://huggingface.co/alexhegit/microduck-hill-race-rocm) |
+| [`hill-race-xl330-unilab-v2`](https://huggingface.co/alexhegit/microduck-policies/tree/main/policies/hill-race-xl330-unilab-v2) | Arena 爬坡，早于 v1 | [`examples/hill_race/`](../examples/hill_race/) | [`microduck-hill-race`](https://huggingface.co/alexhegit/microduck-hill-race) |
+| [`heist-xl330-unilab-v1`](https://huggingface.co/alexhegit/microduck-policies/tree/main/policies/heist-xl330-unilab-v1) | Sock Heist | [`examples/heist_v2/`](../examples/heist_v2/) | [`microduck-heist`](https://huggingface.co/alexhegit/microduck-heist) |
+| [`heist-stopgo-xl330-unilab-v1`](https://huggingface.co/alexhegit/microduck-policies/tree/main/policies/heist-stopgo-xl330-unilab-v1) | Heist 停走 | `dense_heist2`（未入库） | [`microduck-heist-stopgo-rocm`](https://huggingface.co/alexhegit/microduck-heist-stopgo-rocm) |
+| [`heist-peak-hunt-xl330-unilab-v1`](https://huggingface.co/alexhegit/microduck-policies/tree/main/policies/heist-peak-hunt-xl330-unilab-v1) | Heist peak-hunt | `heist_peak_hunt`（未入库） | [`microduck-heist-peak-hunt-rocm`](https://huggingface.co/alexhegit/microduck-heist-peak-hunt-rocm) |
+| [`roller-sprint-xl330-unilab-v1`](https://huggingface.co/alexhegit/microduck-policies/tree/main/policies/roller-sprint-xl330-unilab-v1) | 轮式冲刺 | [`examples/roller_v4/`](../examples/roller_v4/) | [`microduck-roller-sprint`](https://huggingface.co/alexhegit/microduck-roller-sprint) |
+| [`tug-xl330-unilab-v1`](https://huggingface.co/alexhegit/microduck-policies/tree/main/policies/tug-xl330-unilab-v1) | 拔河（`-rocm`） | [`examples/tug_v2/`](../examples/tug_v2/) | [`microduck-tug-rocm`](https://huggingface.co/alexhegit/microduck-tug-rocm) |
+| [`tug-xl330-unilab-v2`](https://huggingface.co/alexhegit/microduck-policies/tree/main/policies/tug-xl330-unilab-v2) | 拔河，早于 v1 | [`examples/tug/`](../examples/tug/)（与 `hill-race…v2` 字节相同） | [`microduck-tug`](https://huggingface.co/alexhegit/microduck-tug) |
 | [`sitstand-xl330-unilab-v1`](https://huggingface.co/alexhegit/microduck-policies/tree/main/policies/sitstand-xl330-unilab-v1) | 坐下/站起 | [`examples/sitstand/`](../examples/sitstand/) | [`microduck-sitstand`](https://huggingface.co/alexhegit/microduck-sitstand) |
 | [`roulade-xl330-unilab-v1`](https://huggingface.co/alexhegit/microduck-policies/tree/main/policies/roulade-xl330-unilab-v1) | 前滚翻 | [`examples/roulade/`](../examples/roulade/) | [`microduck-roulade`](https://huggingface.co/alexhegit/microduck-roulade) |
-| [`domino-ducks-xl330-unilab-v1`](https://huggingface.co/alexhegit/microduck-policies/tree/main/policies/domino-ducks-xl330-unilab-v1) | Got a Talent | [`examples/tumble/`](../examples/tumble/) 等 | [`microduck-domino-ducks`](https://huggingface.co/alexhegit/microduck-domino-ducks) |
+| [`domino-ducks-xl330-unilab-v1`](https://huggingface.co/alexhegit/microduck-policies/tree/main/policies/domino-ducks-xl330-unilab-v1) | Got a Talent | [`examples/tumble/`](../examples/tumble/) | [`microduck-domino-ducks`](https://huggingface.co/alexhegit/microduck-domino-ducks) |
 
-本地路径是常用训练/导出目录；Hub 上的 ONNX 可能是做过 Arena remap 的导出。有疑义时用 Hub `manifest.json` 里的 SHA-256 核对。
+来源列按 SHA-256 与各目录的 `deploy/policy.onnx` 核对过；标「未入库」的目录只在训练机上，请从 Hub 下载。
+
+`sprint-race-straight`、`hill-race`、`tug` 的 v1 是**较新**的权重：首次归档时 v1 取自 `-rocm` 仓，v2 取自更早的非 `-rocm` 仓。ID 不再改动，下一版从 v3 起，之后数字越大越新。
 
 ## 相关：HD1910（另一训练仓）
 
@@ -75,5 +77,7 @@ FT / HD1910 策略在 **`microduck_ft_unilab`** 训练，但仍收在同一合�
 ## 维护
 
 - **权威列表：** Hub 上的 `manifest.json`（含哈希）。
+- **发布新版：** `scripts/arena_publish.py --policy-id <id>`，见 [`ARENA.md`](ARENA.md#publish)。同一 ID 不会更换权重，新权重用下一个 `vN`。
+- **旧单仓：** 保留不删。榜单条目和 `arena_entries/talent/*.json` 按 commit 引用它们。
 - **本文：** 方便本仓贡献者跳转；有新导出进合集时再更新行。
 - Arena 条目名里的 `*-rocm` **不是**电机字段，引用请用合集 ID。

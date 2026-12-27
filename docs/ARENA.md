@@ -114,30 +114,37 @@ cd ../microduck_rl_unilab && MUJOCO_GL=egl uv run --no-sync python scripts/rende
   /tmp/talent.npz --video arena_entries/talent/preview.mp4
 ```
 
-### Publish (two tracks)
+### Publish
 
-Arena still enters from a **one-policy Hub mirror** (root `policy.onnx`). The
-**canonical archive** is the monorepo
+New policies go to the collection
 [alexhegit/microduck-policies](https://huggingface.co/alexhegit/microduck-policies)
-under `{stem}-{servo}-unilab-vN/` (this repo’s gaits use `xl330` + `unilab`).
-Naming and the ID table: [`POLICIES_HUB.md`](POLICIES_HUB.md).
-
-1. **Arena mirror + enter** (`hf auth login` with a write token first). Same
-   flow as microduck-challenges' `publish --onnx ... --enter`, without mjlab:
-   a public repo tagged `microduck-policy` with `policy.onnx`, a
-   `manifest.json` and a README (plus `timeline.json` for a stage), then the
-   Arena submit endpoint.
+and are entered from there: the Arena takes `owner/repo:path/to/file.onnx`, pinned to a
+commit. IDs are `{stem}-{servo}-{trainer}-vN` ([`POLICIES_HUB.md`](POLICIES_HUB.md)).
+Run `hf auth login` with a write token first.
 
 ```bash
-uv run --no-sync scripts/arena_publish.py examples/sprint_stand/deploy/policy.onnx \
-  --repo <user>/microduck-sprint-stand --event sprint-2m --enter
+# 1. see what would be written and submitted
+uv run --no-sync scripts/arena_publish.py <policy.onnx> \
+  --policy-id sprint-race-straight-xl330-unilab-v3 --event sprint-2m \
+  --description "What changed and the local score." --enter --dry-run
+# 2. the same command without --dry-run publishes and enters
 ```
 
-2. **Archive into the monorepo** (after a keeper export). Copy the same ONNX
-   into `policies/<id>/<id>.onnx` on `alexhegit/microduck-policies`, update
-   that repo’s `manifest.json` / README index, and add a row in
-   [`POLICIES_HUB.md`](POLICIES_HUB.md) if this tree owns the training run.
-   Do not rely on the Arena mirror alone as the long-term download path.
+One commit adds the ONNX and its README and updates the collection's `manifest.json` and
+index. The script refuses to change the weights behind an existing ID. Without `--enter`
+it only archives.
+
+- `--repo <user>/<name>` also writes a one-policy mirror. On its own it is the previous
+  flow, which `scripts/overnight_arena.py` still uses with the existing repos.
+- **Got a Talent needs `--repo`**: the Arena reads `timeline.json` from the repo root.
+- The Arena checks the rig from a root `manifest.json` that describes one robot. The
+  collection's does not, so a policy sent to the wrong rig's event is raced, not refused.
+- Keep the existing one-policy repos: past entries and the talent timelines point at
+  their commits.
+
+Checked without submitting: the Arena's own `fetch_policy` resolves collection paths for
+the sprint, hill, heist, roller and tug events. No entry has been made from the
+collection yet.
 
 ### ONNX tools and what they bought
 

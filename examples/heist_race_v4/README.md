@@ -7,7 +7,7 @@ iterations on `microduck_heist_race_v4_flat`. Entry
 ([`arena_score.txt`](arena_score.txt)). `deploy/policy.onnx` is the plain export, no remap.
 
 
-**Archive:** [`heist-stopgo-xl330-unilab-v1`](https://huggingface.co/alexhegit/microduck-policies/tree/main/policies/heist-stopgo-xl330-unilab-v1) — index [`docs/POLICIES_HUB.md`](../../docs/POLICIES_HUB.md).
+**Archive:** not in the collection. The weights are `deploy/policy.onnx` here, also at [`heist-stopgo-rocm@e393a025`](https://huggingface.co/alexhegit/microduck-heist-stopgo-rocm/tree/e393a025). Current policy of this line: [`heist-stopgo-xl330-unilab-v1`](https://huggingface.co/alexhegit/microduck-policies/tree/main/policies/heist-stopgo-xl330-unilab-v1) — index [`docs/POLICIES_HUB.md`](../../docs/POLICIES_HUB.md).
 What made it work is the base environment, not the rewards. v1-v3 resumed the race gait
 inside the heist chain (descended from `sprint_stand`), where it fell within 0.3 s before
 any learning and every run settled on standing still. v4 keeps race_v2's own task and adds

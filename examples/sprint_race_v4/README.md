@@ -14,7 +14,7 @@ Remap Arena 0.20–1.20 onto 2.2–3.0. The race_v2 weights under this remap sco
 A later dense Arena pick of the same task beat that:
 [`../dense_sprint/`](../dense_sprint/) at **1.354 s**.
 
-**Archive:** [`sprint-race-straight-xl330-unilab-v1`](https://huggingface.co/alexhegit/microduck-policies/tree/main/policies/sprint-race-straight-xl330-unilab-v1) — index [`docs/POLICIES_HUB.md`](../../docs/POLICIES_HUB.md). Same archive lineage as race_v2 / dense picks.
+**Archive:** not in the collection. The weights are `deploy/policy.onnx` here, also at [`sprint-race-straight-rocm@b35edb3d`](https://huggingface.co/alexhegit/microduck-sprint-race-straight-rocm/tree/b35edb3d). Current policy of this line: [`sprint-race-straight-xl330-unilab-v1`](https://huggingface.co/alexhegit/microduck-policies/tree/main/policies/sprint-race-straight-xl330-unilab-v1) — index [`docs/POLICIES_HUB.md`](../../docs/POLICIES_HUB.md).
 
 ## Train
 

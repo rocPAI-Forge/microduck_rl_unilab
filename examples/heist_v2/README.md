@@ -6,7 +6,7 @@ draws, stillness weight 6, walk 0.6–1.2 m/s). Later checkpoints of the same
 run were worse; this is the best local score.
 
 
-**Archive:** [`heist-stopgo-xl330-unilab-v1`](https://huggingface.co/alexhegit/microduck-policies/tree/main/policies/heist-stopgo-xl330-unilab-v1) — index [`docs/POLICIES_HUB.md`](../../docs/POLICIES_HUB.md).
+**Archive:** [`heist-xl330-unilab-v1`](https://huggingface.co/alexhegit/microduck-policies/tree/main/policies/heist-xl330-unilab-v1) (same bytes as `deploy/policy.onnx`) — index [`docs/POLICIES_HUB.md`](../../docs/POLICIES_HUB.md).
 Arena entry updates `heist-stopgo-rocm`: **13.231 s, 5/5 finishes**
 ([`arena_score.txt`](arena_score.txt)), down from 13.516 s.
 
