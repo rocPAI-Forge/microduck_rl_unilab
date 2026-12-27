@@ -134,8 +134,9 @@ One commit adds the ONNX and its README and updates the collection's `manifest.j
 index. The script refuses to change the weights behind an existing ID. Without `--enter`
 it only archives.
 
-- `--repo <user>/<name>` also writes a one-policy mirror. On its own it is the previous
-  flow, which `scripts/overnight_arena.py` still uses with the existing repos.
+- `--repo <user>/<name>` also writes a one-policy mirror that points back to the
+  collection. A repo already marked as a mirror is refused without `--policy-id`.
+- `scripts/overnight_arena.py` publishes to the collection, taking the next `vN` of each line.
 - **Got a Talent needs `--repo`**: the Arena reads `timeline.json` from the repo root.
 - The Arena checks the rig from a root `manifest.json` that describes one robot. The
   collection's does not, so a policy sent to the wrong rig's event is raced, not refused.

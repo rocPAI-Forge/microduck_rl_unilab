@@ -48,6 +48,24 @@ def test_index_is_rebuilt_between_its_markers():
     assert ap.with_index(once, _index()["policies"]) == once
 
 
+def test_the_next_id_of_a_line_and_reuse_of_its_weights():
+    assert ap.policy_id_for(_index(), "sprint-xl330-unilab", "bb") == "sprint-xl330-unilab-v2"
+    assert ap.policy_id_for(_index(), "sprint-xl330-unilab", "aa") == "sprint-xl330-unilab-v1"
+    assert ap.policy_id_for(_index(), "tug-xl330-unilab", "bb") == "tug-xl330-unilab-v1"
+
+
+def test_cards_name_the_right_source_and_keep_the_mirror_pointer():
+    card = ap.readme("n", "d", "got-a-talent", "hd1910", "walk-hd1910-unilab-v1")
+    assert "microduck_ft_unilab" in card and ap.REPO_URL not in card
+    assert f"huggingface.co/{ap.COLLECTION}/tree/main/policies/walk-hd1910-unilab-v1" in card
+    assert ap.COLLECTION not in ap.readme("n", "d", "sprint-2m")
+    assert ap.manifest("n", "d", "got-a-talent", "perpetual", servo="hd1910")["robot"]["servos"] == "hd1910"
+
+
+def test_source_is_relative_to_the_checkout():
+    assert ap.source_path(Path(__file__)) == "tests/test_arena_publish.py"
+
+
 def _args(**kw):
     return argparse.Namespace(**{"policy_id": None, "repo": None, "timeline": None, "collection": "u/c", **kw})
 

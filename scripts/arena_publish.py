@@ -8,7 +8,8 @@ Two destinations; give either or both:
   a new export takes the next ``vN``.
 - ``--repo <user>/<name>`` writes a one-policy repo: ``policy.onnx``, a ``manifest.json``
   the Arena checks (61 observations, 14 actions, robot ``microduck``) and a README,
-  plus ``timeline.json`` for a stage event.
+  plus ``timeline.json`` for a stage event. A repo whose README points to the collection
+  is a mirror: it is only rewritten together with ``--policy-id``, and keeps that pointer.
 
 ``--enter`` POSTs to the Arena's ``/api/events/<event>/submit``, pinned to the commit just
 published. It enters the collection's file when ``--policy-id`` is given, else the
@@ -33,6 +34,7 @@ from pathlib import Path
 
 import requests
 from huggingface_hub import CommitOperationAdd, HfApi, get_token, hf_hub_download
+from huggingface_hub.errors import EntryNotFoundError, RepositoryNotFoundError
 
 ARENA = "https://pollen-robotics-microduck-arena.hf.space"
 REPO_URL = "https://github.com/rocPAI-Forge/microduck_rl_unilab"
@@ -41,7 +43,15 @@ POLICY_ID = re.compile(r"(?P<stem>[a-z0-9]+(?:-[a-z0-9]+)*)-(?P<servo>xl330|hd19
 INDEX_START, INDEX_END = "<!-- index:start -->", "<!-- index:end -->"
 
 
-def manifest(name: str, description: str, event: str, kind: str, accessories: list[str] | None = None) -> dict:
+def trained_in(servo: str) -> str:
+    """Where a policy of this servo comes from. The HD1910 repo is private, so it gets no link."""
+    if servo == "hd1910":
+        return "microduck_ft_unilab (UniLab, MuJoCo)"
+    return f"[microduck_rl_unilab]({REPO_URL}) (UniLab, MuJoCo)"
+
+
+def manifest(name: str, description: str, event: str, kind: str, accessories: list[str] | None = None,
+             servo: str = "xl330") -> dict:
     return {
         "schema_version": 2,
         "model_api": 1,
@@ -50,7 +60,7 @@ def manifest(name: str, description: str, event: str, kind: str, accessories: li
         "robot": {
             "model": "microduck",
             "hw_rev": 1,
-            "servos": "xl330",
+            "servos": servo,
             "control_hz": 50,
             "accessories": list(accessories or []),
         },
@@ -59,18 +69,25 @@ def manifest(name: str, description: str, event: str, kind: str, accessories: li
         "entry_pose": "standing",
         "description": description,
         "arena": {"event": event},
-        "training": {"method": "PPO (rsl_rl) on MuJoCo with UniLab, trained on an AMD ROCm GPU", "source": REPO_URL},
+        "training": {"method": "PPO (rsl_rl) on MuJoCo with UniLab",
+                     "source": "microduck_ft_unilab" if servo == "hd1910" else REPO_URL},
     }
 
 
-def readme(name: str, description: str, event: str) -> str:
+def readme(name: str, description: str, event: str, servo: str = "xl330", policy_id: str | None = None,
+           collection: str = COLLECTION) -> str:
+    mirror = ""
+    if policy_id:
+        url = f"https://huggingface.co/{collection}/tree/main/policies/{policy_id}"
+        mirror = (f"> **Mirror.** The maintained copy of this policy is [`{policy_id}`]({url}) "
+                  f"in [{collection}](https://huggingface.co/{collection}).\n\n")
     return (
         "---\nlicense: apache-2.0\ntags:\n- microduck-policy\n- robotics\n- onnx\n---\n\n"
-        f"# {name}\n\n{description}\n\n"
+        f"{mirror}# {name}\n\n{description}\n\n"
         f"Microduck walking-robot controller entered in the "
         f"[Microduck Arena](https://huggingface.co/spaces/pollen-robotics/microduck-arena) `{event}` event. "
         "61 observations in, 14 joint position targets out, at 50 Hz.\n\n"
-        f"Trained with PPO on MuJoCo ([microduck_rl_unilab]({REPO_URL})) on an AMD ROCm GPU.\n"
+        f"Trained with PPO in {trained_in(servo)}.\n"
     )
 
 
@@ -133,10 +150,42 @@ def policy_readme(entry: dict) -> str:
         f"- `{entry['id']}.onnx` — SHA-256 `{entry['sha256']}`\n"
         f"- Servo parameters: `{entry['servos']}`; trainer: `{entry['trainer']}`\n"
         f"- Arena event: `{entry['arena_event']}`\n"
-        f"- Exported from: `{entry['source']}` in [microduck_rl_unilab]({REPO_URL})\n{mirrors}\n"
+        f"- Exported from: `{entry['source']}` in {trained_in(entry['servos'])}\n{mirrors}\n"
         "Interface: 61 observations in, 14 joint position targets out, 50 Hz. "
         "See [`CONTRACT.md`](../../CONTRACT.md).\n"
     )
+
+
+def policy_id_for(index: dict, line: str, sha256: str) -> str:
+    """The ID these weights go under in `line` (<stem>-<servo>-<trainer>): the one already
+    holding them, else the next vN."""
+    versions = {p["version"]: p for p in index["policies"] if f"{p['stem']}-{p['servos']}-{p['trainer']}" == line}
+    for p in versions.values():
+        if p["sha256"] == sha256:
+            return p["id"]
+    return f"{line}-v{max(versions, default=0) + 1}"
+
+
+def next_policy_id(line: str, onnx: Path, collection: str = COLLECTION) -> str:
+    index = json.loads(Path(hf_hub_download(collection, "manifest.json")).read_text())
+    return policy_id_for(index, line, hashlib.sha256(onnx.read_bytes()).hexdigest())
+
+
+def source_path(path: Path) -> str:
+    """The ONNX relative to its git checkout: a public card must not carry a local path."""
+    path = path.resolve()
+    for parent in path.parents:
+        if (parent / ".git").exists():
+            return str(path.relative_to(parent))
+    return path.name
+
+
+def is_mirror(repo: str, collection: str, token: str) -> bool:
+    try:
+        card = Path(hf_hub_download(repo, "README.md", token=token)).read_text()
+    except (RepositoryNotFoundError, EntryNotFoundError):
+        return False
+    return f"huggingface.co/{collection}" in card
 
 
 def check_onnx(path: Path) -> None:
@@ -158,7 +207,7 @@ def publish_collection(args: argparse.Namespace, token: str) -> str | None:
     index = json.loads(read("manifest.json"))
     data = args.onnx.read_bytes()
     entry = collection_entry(index, args.policy_id, hashlib.sha256(data).hexdigest(), event=args.event,
-                             description=args.description, category=args.category, source=str(args.onnx),
+                             description=args.description, category=args.category, source=source_path(args.onnx),
                              mirror=args.repo)
     if entry is None:
         print(f"{args.policy_id} already holds these weights: nothing to upload.")
@@ -192,12 +241,14 @@ def publish(args: argparse.Namespace, token: str) -> str:
         (folder / "policy.onnx").write_bytes(args.onnx.read_bytes())
         (folder / "manifest.json").write_text(
             json.dumps(
-                manifest(args.name, args.description, args.event, args.kind, args.accessories),
+                manifest(args.name, args.description, args.event, args.kind, args.accessories, args.servo),
                 indent=2,
             )
             + "\n"
         )
-        (folder / "README.md").write_text(readme(args.name, args.description, args.event))
+        (folder / "README.md").write_text(
+            readme(args.name, args.description, args.event, args.servo, args.policy_id, args.collection)
+        )
         if args.timeline:
             (folder / "timeline.json").write_text(args.timeline.read_text())
         commit = api.upload_folder(repo_id=args.repo, repo_type="model", folder_path=str(folder),
@@ -235,11 +286,13 @@ def main() -> None:
     parser.add_argument("onnx", type=Path)
     parser.add_argument("--policy-id", default=None, help="archive in the collection under this ID")
     parser.add_argument("--collection", default=COLLECTION, help=f"collection repo (default: {COLLECTION})")
+    parser.add_argument("--servo", default=None, choices=["xl330", "hd1910"],
+                        help="taken from --policy-id when given (default: xl330)")
     parser.add_argument("--category", default="arena", choices=["arena", "skill", "walk", "dance"])
     parser.add_argument("--repo", default=None, help="<user>/<name>: a one-policy repo, or the collection entry's mirror")
     parser.add_argument("--event", required=True)
     parser.add_argument("--name", default=None, help="policy name on the board (default: the policy ID, else the repo name)")
-    parser.add_argument("--description", default="Microduck policy trained with microduck_rl_unilab.")
+    parser.add_argument("--description", default="Microduck policy trained with UniLab.")
     parser.add_argument("--kind", default="perpetual")
     parser.add_argument(
         "--accessories",
@@ -258,10 +311,20 @@ def main() -> None:
     if args.timeline and not args.repo:
         parser.error("--timeline needs --repo: the Arena reads timeline.json from a repo's root")
     args.name = args.name or args.policy_id or args.repo.split("/", 1)[1]
+    if args.policy_id:
+        match = POLICY_ID.fullmatch(args.policy_id)
+        if not match:
+            parser.error("--policy-id must be <stem>-<servo>-<trainer>-vN (servo: xl330 or hd1910)")
+        if args.servo not in (None, match["servo"]):
+            parser.error(f"--servo {args.servo} contradicts --policy-id {args.policy_id}")
+        args.servo = match["servo"]
+    args.servo = args.servo or "xl330"
     check_onnx(args.onnx)
     token = get_token()
     if not token:
         raise SystemExit("No Hugging Face token: run `hf auth login` (a write token) or set HF_TOKEN.")
+    if args.repo and not args.policy_id and is_mirror(args.repo, args.collection, token):
+        raise SystemExit(f"{args.repo} mirrors {args.collection}: give --policy-id too, so the collection gets it.")
     revisions = {}
     if args.policy_id:
         revisions[args.collection] = publish_collection(args, token)

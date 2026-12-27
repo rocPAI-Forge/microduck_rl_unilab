@@ -21,6 +21,8 @@ import time
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from arena_publish import next_policy_id
+
 REPO = Path(__file__).resolve().parents[1]
 ARENA = REPO.parent / "microduck-arena"
 LOGS = REPO / "logs"
@@ -30,11 +32,11 @@ RUNS = LOGS / "rsl_rl_ppo"
 ENV = {**os.environ, "MUJOCO_GL": "egl", "HIP_VISIBLE_DEVICES": "0", "CUDA_VISIBLE_DEVICES": "0"}
 
 ENTRIES = {
-    "sprint-2m": dict(repo="alexhegit/microduck-sprint-race-straight-rocm", name="sprint-race-straight-rocm"),
-    "hill-climb-1m5": dict(repo="alexhegit/microduck-hill-race-rocm", name="hill-race-rocm"),
-    "sock-heist-6m": dict(repo="alexhegit/microduck-heist-stopgo-rocm", name="heist-stopgo-rocm"),
-    "roller-sprint-2m": dict(repo="alexhegit/microduck-roller-sprint", name="roller-sprint-rocm", accessories=["rollers"]),
-    "tug-of-war": dict(repo="alexhegit/microduck-tug-rocm", name="tug-rocm"),
+    "sprint-2m": dict(line="sprint-race-straight-xl330-unilab", name="sprint-race-straight-rocm"),
+    "hill-climb-1m5": dict(line="hill-race-xl330-unilab", name="hill-race-rocm"),
+    "sock-heist-6m": dict(line="heist-stopgo-xl330-unilab", name="heist-stopgo-rocm"),
+    "roller-sprint-2m": dict(line="roller-sprint-xl330-unilab", name="roller-sprint-rocm", accessories=["rollers"]),
+    "tug-of-war": dict(line="tug-xl330-unilab", name="tug-rocm"),
 }
 HIGHER_IS_BETTER = {"tug-of-war"}
 
@@ -195,7 +197,8 @@ def maybe_enter(job_tag: str, event: str, note: str) -> None:
         summary(f"- **{job_tag}** ({event}): best {best['score']} did not reproduce ({again}, {finished}/5); not entered")
         return
     entry = ENTRIES[event]
-    cmd = ["uv", "run", "--no-sync", "scripts/arena_publish.py", str(onnx), "--repo", entry["repo"],
+    policy_id = next_policy_id(entry["line"], onnx)
+    cmd = ["uv", "run", "--no-sync", "scripts/arena_publish.py", str(onnx), "--policy-id", policy_id,
            "--event", event, "--name", entry["name"], "--description", f"{note} (local {best['score']}).", "--enter"]
     if entry.get("accessories"):
         cmd += ["--accessories", *entry["accessories"]]
