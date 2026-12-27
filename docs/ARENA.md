@@ -6,6 +6,11 @@ races Microduck policies server-side. It takes the same ONNX contract as
 observations, 14 joint position targets, 50 Hz. Every `examples/*/deploy*/policy.onnx`
 loads there unchanged.
 
+Canonical ONNX copies (and the `{stem}-{servo}-unilab-vN` naming) live in
+[alexhegit/microduck-policies](https://huggingface.co/alexhegit/microduck-policies).
+Map Arena / legacy Hub names to archive IDs in [`POLICIES_HUB.md`](POLICIES_HUB.md).
+This page keeps **scores and entry history**; the hub doc is the download index.
+
 ## Entries
 
 | Event | Entry | Policy | Score |

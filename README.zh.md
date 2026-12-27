@@ -127,6 +127,13 @@ owner 配置和机器人 XML 资产。
 
 要把策略部署到实机，见 [`docs/DEPLOY.md`](docs/DEPLOY.md)：观测和动作的接口约定、导出好的 ONNX（在 [`examples/sprint_stand/deploy/`](examples/sprint_stand/deploy/)）、参考机载运行时（`microduck_rl_unilab.deploy`，只依赖 numpy 和 onnxruntime，已在两个仿真器上闭环验证），以及已知的 sim2real 限制。同一个 ONNX 可以原样加载进 Pollen 官方的机载守护进程 `robotd`，文档里列出了按训练方式运行所需的 `[policy]` 设置。目前还没有在实机上跑过；第一次上真机前，先按 [`docs/HARDWARE_BRINGUP.md`](docs/HARDWARE_BRINGUP.md) 逐项检查。前滚翻、翻滚起身、坐下/站起和踢球的策略也已导出，`scripts/deploy_switch_sim.py` 可以在同一个仿真机器人上演练它们之间的切换（见 [策略切换](docs/DEPLOY.md#switching-policies)）。
 
+已发布的 ONNX 汇总在合集仓
+[alexhegit/microduck-policies](https://huggingface.co/alexhegit/microduck-policies)，
+命名形如 `{stem}-{servo}-unilab-vN`（例如 `sprint-dense2-xl330-unilab-v1`）。
+命名规则、合集 ID ↔ `examples/` ↔ 旧单仓对照见
+[`docs/POLICIES_HUB.zh.md`](docs/POLICIES_HUB.zh.md)（英文 [`POLICIES_HUB.md`](docs/POLICIES_HUB.md)）。
+Arena 旧镜像仓保留；日常下载以合集为准。比赛成绩见 [`docs/ARENA.md`](docs/ARENA.md)。
+
 ## 版本
 
 当前版本：**0.6.0**（git 标签 `v0.6.0`）。这一版包含哪些内容、哪些策略已验证、有哪些已知限制，见 [`CHANGELOG.md`](CHANGELOG.md)。

@@ -160,6 +160,13 @@ each), Roller Sprint 3.527 s, Tug of War +9.4 cm, and a Got a Talent
 face-off troupe. Entries, scores and the publish/preview tools are in
 [`docs/ARENA.md`](docs/ARENA.md).
 
+Published ONNX copies are archived in
+[alexhegit/microduck-policies](https://huggingface.co/alexhegit/microduck-policies)
+under IDs like `{stem}-{servo}-unilab-vN` (e.g. `sprint-dense2-xl330-unilab-v1`).
+See [`docs/POLICIES_HUB.md`](docs/POLICIES_HUB.md) for the naming rule and the
+table linking Hub IDs to `examples/` and legacy one-policy repos. Legacy Arena
+mirrors stay; the monorepo is the canonical download.
+
 ## Version
 
 Current release: **0.6.0** (git tag `v0.6.0`). Release contents, checked
