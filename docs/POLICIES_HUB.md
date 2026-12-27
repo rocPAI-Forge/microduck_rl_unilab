@@ -56,6 +56,7 @@ Policies below were trained / exported from **this** tree (`microduck_rl_unilab`
 | [`sitstand-xl330-unilab-v1`](https://huggingface.co/alexhegit/microduck-policies/tree/main/policies/sitstand-xl330-unilab-v1) | Sit / stand talent | [`examples/sitstand/`](../examples/sitstand/) | [`microduck-sitstand`](https://huggingface.co/alexhegit/microduck-sitstand) |
 | [`roulade-xl330-unilab-v1`](https://huggingface.co/alexhegit/microduck-policies/tree/main/policies/roulade-xl330-unilab-v1) | Forward roulade | [`examples/roulade/`](../examples/roulade/) | [`microduck-roulade`](https://huggingface.co/alexhegit/microduck-roulade) |
 | [`domino-ducks-xl330-unilab-v1`](https://huggingface.co/alexhegit/microduck-policies/tree/main/policies/domino-ducks-xl330-unilab-v1) | Got a Talent troupe | [`examples/tumble/`](../examples/tumble/) | [`microduck-domino-ducks`](https://huggingface.co/alexhegit/microduck-domino-ducks) |
+| [`pirouette-soloist-xl330-unilab-v1`](https://huggingface.co/alexhegit/microduck-policies/tree/main/policies/pirouette-soloist-xl330-unilab-v1) | Got a Talent composite (stand + two pirouettes) | [`examples/pirouette_troupe/`](../examples/pirouette_troupe/) | [`microduck-pirouette-soloist`](https://huggingface.co/alexhegit/microduck-pirouette-soloist) |
 
 Sources were matched by SHA-256 against each directory's `deploy/policy.onnx`.
 

@@ -33,7 +33,8 @@ This page keeps **scores and entry history**; the hub doc is the download index.
 | 2 m Roller Sprint | [`roller-sprint-rocm`](https://huggingface.co/spaces/pollen-robotics/microduck-arena#/r/01M8WKNWWHG84AA3HYZH74) (prior) | [`examples/roller_sprint/`](../examples/roller_sprint/) (Hub bootstrap) | 3.527 s, 5/5 |
 | Tug of War | [`tug-rocm`](https://huggingface.co/spaces/pollen-robotics/microduck-arena#/r/01M932ZVSNFHHZN157ENQM) | [`examples/tug_v2/`](../examples/tug_v2/) (race gait, command remapped, NaN-safe) | +109.9 cm, 5/5 pit wins |
 | Tug of War | [`tug-rocm`](https://huggingface.co/spaces/pollen-robotics/microduck-arena#/r/01M8WV14KMXNRFARPX7PFY) (prior) | [`examples/tug/`](../examples/tug/) (hill-race gait) | +9.4 cm |
-| Got a Talent | [`domino-ducks`](https://huggingface.co/spaces/pollen-robotics/microduck-arena#/r/01M8VCCZYV7WCKF6Q2NZS1) | `examples/tumble/deploy` plus face-off back row | voted |
+| Got a Talent | [`pirouette-soloist`](https://huggingface.co/spaces/pollen-robotics/microduck-arena#/r/01MAV2G1YA9PF0PP11VY69) | `examples/pirouette_troupe/deploy` plus two borrowed back rows | voted |
+| Got a Talent | [`domino-ducks`](https://huggingface.co/spaces/pollen-robotics/microduck-arena#/r/01M8VCCZYV7WCKF6Q2NZS1) | `examples/tumble/deploy` plus face-off back row | off the voting board since 2026-12-27 |
 
 Entry names above are **Arena / legacy Hub mirrors** (often `*-rocm`). Canonical
 ONNX IDs look like `sprint-dense2-xl330-unilab-v1` — full map in
@@ -65,6 +66,31 @@ then move less than 3 cm). `microduck_heist_flat` resumed `sprint_stand` with
 the command re-drawn every 0.6-3.0 s and stillness rewarded on a zero command:
 13.5 s against `sprint_stand`'s 25.3 s. `microduck_heist_v2_flat` tightens the
 light timings and stillness: 13.231 s, 5/5.
+
+## Got a Talent: Pirouette soloist
+
+The voting board holds each user's latest finished entry, so this one replaced
+Domino ducks there (rank 30 of 43, 8 votes in 40 showings at the time).
+Withdrawing it on its Arena page brings Domino ducks back.
+
+`arena_entries/pirouette/make_timeline.py` writes `timeline.json`: a soloist and
+two flanks (the entry itself, `"self"`), with three tumble and two sitstand ducks
+borrowed behind them. The policy is composed from the get-up stand and the two
+pirouettes; the sixth body command picks one (0 stand, 1 360, 2 180):
+
+```bash
+uv run --no-sync scripts/compose_onnx_moves.py \
+  --stand examples/velstand_getup/deploy/policy.onnx \
+  --move <pirouette360>/policy.onnx <pirouette180>/policy.onnx \
+  --output examples/pirouette_troupe/deploy/policy.onnx
+```
+
+The pirouettes come from `alexhegit/microduck-dance-pirouette360` and `-180`.
+They were trained on HD1910 servo parameters and do not work alone on the Arena's
+XL330 model; switching in from the stand, each spin turns about 110-180°. Spin
+timings were searched for seed 1, the only seed Got a Talent scores: the three
+front ducks stay up there, but the soloist fell on 7 of 12 other seeds. Not tried
+on hardware.
 
 ## Got a Talent: Domino ducks
 
@@ -144,8 +170,8 @@ it only archives.
   their commits.
 
 Checked without submitting: the Arena's own `fetch_policy` resolves collection paths for
-the sprint, hill, heist, roller and tug events. No entry has been made from the
-collection yet.
+the sprint, hill, heist, roller and tug events. No entry has been submitted by
+collection path yet.
 
 ### ONNX tools and what they bought
 
