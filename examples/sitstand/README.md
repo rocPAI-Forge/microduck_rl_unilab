@@ -5,6 +5,8 @@ recipe. The command is a posture flag in `twist.vx` (1 sit, 0 stand), slewed
 over 2 s. Simulation only; no robot run.
 [`play_video.mp4`](play_video.mp4) is 15 s: stand 3 s, sit 6 s, stand.
 
+
+**Archive:** [`sitstand-xl330-unilab-v1`](https://huggingface.co/alexhegit/microduck-policies/tree/main/policies/sitstand-xl330-unilab-v1) — index [`docs/POLICIES_HUB.md`](../../docs/POLICIES_HUB.md).
 MotrixSim cross-check: **fails** (seated and standing again 63.3-73.4% on Motrix against 81.2-89.1% on MuJoCo; [`docs/audits/sim2sim_tricks.md`](../../docs/audits/sim2sim_tricks.md)).
 
 | File | Contents |

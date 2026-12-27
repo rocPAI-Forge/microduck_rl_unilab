@@ -3,6 +3,8 @@
 Continuation of [`../sprint_speed_1p68/`](../sprint_speed_1p68/). Same
 alternating gait, with the head kept upright and facing forward.
 
+
+**Archive:** [`sprint-head-upright-xl330-unilab-v1`](https://huggingface.co/alexhegit/microduck-policies/tree/main/policies/sprint-head-upright-xl330-unilab-v1) — index [`docs/POLICIES_HUB.md`](../../docs/POLICIES_HUB.md).
 Official battery: 2.20 m/s command, 1 s warmup, 10 s measurement, 512 environments.
 
 ## Battery vs the speed example

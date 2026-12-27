@@ -1,8 +1,18 @@
 # Handoff: Microduck Arena (2026-12-19)
 
-Working machine from now on: **AIG-PM** (`amd@10.170.34.126`), repo at `~/DATA/Repo/microduck_rl_unilab`,
-Arena at `~/DATA/Repo/microduck-arena`. GPU for training: R9700 (gfx1201), `HIP_VISIBLE_DEVICES=0`.
+Working machine from now on: **AIG-PM** (`amd@10.170.34.126`), repo at `/DATA/Repo/MicroDuck/microduck_rl_unilab`,
+Arena at `/DATA/Repo/MicroDuck/microduck-arena`. GPU for training: R9700 (gfx1201), `HIP_VISIBLE_DEVICES=0`.
 Conversation history: `~/DATA/agent-history/89eba420-67db-41e7-b201-b7eaf3029b16/` (transcript + compaction segments).
+
+## Hub policies
+
+- **Canonical archive:** [alexhegit/microduck-policies](https://huggingface.co/alexhegit/microduck-policies)
+  (`{stem}-{servo}-unilab-vN`, e.g. `sprint-dense2-xl330-unilab-v1`).
+- **Index in this repo:** [`docs/POLICIES_HUB.md`](POLICIES_HUB.md) /
+  [`docs/POLICIES_HUB.zh.md`](POLICIES_HUB.zh.md).
+- Legacy one-policy repos (`alexhegit/microduck-*-rocm`, etc.) remain for Arena
+  leaderboard pins; treat them as mirrors. Publish flow (Arena + archive):
+  [`docs/ARENA.md`](ARENA.md#publish-two-tracks).
 
 ## Environment on AIG-PM
 
@@ -53,10 +63,10 @@ Conversation history: `~/DATA/agent-history/89eba420-67db-41e7-b201-b7eaf3029b16
 
 ```bash
 # Score one policy on the Arena (on AIG-PM)
-cd ~/DATA/Repo/microduck-arena && .venv/bin/arena score ../microduck_rl_unilab/examples/<tag>/deploy/policy.onnx --event sprint-2m
+cd /DATA/Repo/MicroDuck/microduck-arena && .venv/bin/arena score ../microduck_rl_unilab/examples/<tag>/deploy/policy.onnx --event sprint-2m
 
 # Publish (no entry) / publish and enter
-cd ~/DATA/Repo/microduck_rl_unilab && uv run --no-sync scripts/arena_publish.py <onnx> --repo <user>/<name> --event <event> --name <name> [--enter]
+cd /DATA/Repo/MicroDuck/microduck_rl_unilab && uv run --no-sync scripts/arena_publish.py <onnx> --repo <user>/<name> --event <event> --name <name> [--enter]
 
 # Overnight queue (plans: overnight | dense | lights | roller | improve | night)
 systemd-run --user --unit=arena-<x> --collect --working-directory="$(pwd)" \
@@ -68,4 +78,7 @@ systemd-run --user --unit=arena-<x> --collect --working-directory="$(pwd)" \
 
 - Branch `arena-weekend`. Latest commits: `4ecd659` (night plan), `0fdc4be` (docs + PR #42 merge source), `be39a45` on `main` (merge of PR #42).
 - Hub restore done: `alexhegit/microduck-sprint-race-straight-rocm` `policy.onnx` matches `dense_sprint3` (1.338 s).
+  Same lineage is archived as `sprint-race-straight-xl330-unilab-v1` (and related
+  IDs) under [alexhegit/microduck-policies](https://huggingface.co/alexhegit/microduck-policies);
+  see [`POLICIES_HUB.md`](POLICIES_HUB.md).
 - `logs/` and `examples/` checkpoints are copied to AIG-PM. New checkpoints produced there stay there unless synced back.

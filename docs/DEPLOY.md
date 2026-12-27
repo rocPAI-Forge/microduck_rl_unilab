@@ -6,6 +6,11 @@ policy. The reference export is
 `policy.onnx` plus `deploy_manifest.json`, from `sprint_stand/model_59000`,
 which stands, walks 0–1.0 m/s, and steers with servo-clamped targets.
 
+Public downloads of UniLab-trained policies are archived in
+[alexhegit/microduck-policies](https://huggingface.co/alexhegit/microduck-policies);
+see [`POLICIES_HUB.md`](POLICIES_HUB.md). This document stays the deploy
+contract regardless of where the ONNX file was fetched.
+
 `scripts/export_policy.py` writes both files for any checkpoint and checks the
 ONNX graph against the PyTorch policy on simulated observations. For
 `model_59000` the largest action difference over 8000 observations is

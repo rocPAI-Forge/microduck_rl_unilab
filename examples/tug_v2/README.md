@@ -16,6 +16,8 @@ Local and board: **+109.9 cm, 5/5 pit wins**
 The rating is chaotic in the command value (0.12 → +42, 0.15 → +110, 0.18 → +22);
 the sweep is in `scripts/tug_grid2.sh`. It reproduces exactly on x86_64.
 
+**Archive:** [`tug-xl330-unilab-v1`](https://huggingface.co/alexhegit/microduck-policies/tree/main/policies/tug-xl330-unilab-v1) — index [`docs/POLICIES_HUB.md`](../../docs/POLICIES_HUB.md).
+
 ```bash
 uv run arena score examples/tug_v2/deploy/policy.onnx --event tug-of-war
 ```

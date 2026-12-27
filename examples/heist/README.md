@@ -8,6 +8,8 @@ zero command. Arena entry
 [`heist-stopgo-rocm`](https://huggingface.co/spaces/pollen-robotics/microduck-arena#/r/01M8F0CH7QB5B3H5F6PQBT):
 **13.516 s, 5/5 finishes** ([`arena_score.txt`](arena_score.txt)).
 
+
+**Archive:** [`heist-xl330-unilab-v1`](https://huggingface.co/alexhegit/microduck-policies/tree/main/policies/heist-xl330-unilab-v1) — index [`docs/POLICIES_HUB.md`](../../docs/POLICIES_HUB.md). Early heist export; later stop/go keepers may map to heist-stopgo-*.
 The Sock Heist is red light, green light: on red the Arena zeroes the command,
 allows 0.4 s to stop, then catches a duck whose trunk strays more than 3 cm.
 `sprint_stand` finishes only at 0.30-0.45 m/s (25.3 s): from 0.5 m/s it is

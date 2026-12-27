@@ -5,6 +5,8 @@ targets, head-over-trunk posture, and yaw-rate steering, with the forward
 command extended down to 0: the policy stands still at a zero command and
 starts and stops as the command changes.
 
+
+**Archive:** [`sprint-stand-xl330-unilab-v1`](https://huggingface.co/alexhegit/microduck-policies/tree/main/policies/sprint-stand-xl330-unilab-v1) — index [`docs/POLICIES_HUB.md`](../../docs/POLICIES_HUB.md).
 Before this training, `sprint_steer/model_55999` walked backward at a zero
 command (−0.2 m/s) and fell in every one of 128 environments within 60 s.
 

@@ -6,6 +6,8 @@ m/s, stronger heading/cross-track). Arena entry updates
 `sprint-race-straight-rocm`: **1.403 s, 5/5 finishes**
 ([`arena_score.txt`](arena_score.txt)), down from 1.411 s.
 
+
+**Archive:** [`sprint-race-straight-xl330-unilab-v1`](https://huggingface.co/alexhegit/microduck-policies/tree/main/policies/sprint-race-straight-xl330-unilab-v1) — index [`docs/POLICIES_HUB.md`](../../docs/POLICIES_HUB.md).
 `deploy/policy.onnx` remaps Arena 0.20–1.20 onto 1.8–2.4.
 
 ## Train / score

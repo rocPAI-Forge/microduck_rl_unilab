@@ -7,6 +7,8 @@ Entry
 **1.354 s, 5/5** (was 1.384 s), remapped Arena 0.20–1.20 → 2.2–3.0
 ([`arena_score.txt`](arena_score.txt)). Best weight: `model_14725`.
 
+
+**Archive:** [`sprint-race-straight-xl330-unilab-v1`](https://huggingface.co/alexhegit/microduck-policies/tree/main/policies/sprint-race-straight-xl330-unilab-v1) (board lineage; related pick also [`sprint-dense2-xl330-unilab-v1`](https://huggingface.co/alexhegit/microduck-policies/tree/main/policies/sprint-dense2-xl330-unilab-v1)) — index [`docs/POLICIES_HUB.md`](../../docs/POLICIES_HUB.md).
 UniLab mean_vx barely moved; neighbouring checkpoints differ by tens of ms on
 the Arena runner, so the gain is from picking by `arena score`, not from a new
 reward design.

@@ -6,6 +6,14 @@ tag `v<version>` with a matching GitHub release. Checkpoints live in
 
 ## Unreleased
 
+- Docs: published ONNX archive is
+  [alexhegit/microduck-policies](https://huggingface.co/alexhegit/microduck-policies)
+  (`{stem}-{servo}-unilab-vN`). Index and legacy Hub map:
+  [`docs/POLICIES_HUB.md`](docs/POLICIES_HUB.md) /
+  [`docs/POLICIES_HUB.zh.md`](docs/POLICIES_HUB.zh.md). Arena one-policy mirrors
+  stay for leaderboard entry; publish dual-track notes in
+  [`docs/ARENA.md`](docs/ARENA.md).
+
 ## 0.6.0
 
 Completes Microduck Arena coverage on all six events with published race

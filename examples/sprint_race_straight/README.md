@@ -7,6 +7,8 @@ head terms off (`microduck_sprint_race_straight_flat`). Arena entry
 **1.411 s, 5/5 finishes**, and every one of the 21 swept commands finishes
 ([`arena_score.txt`](arena_score.txt)).
 
+
+**Archive:** [`sprint-race-straight-xl330-unilab-v1`](https://huggingface.co/alexhegit/microduck-policies/tree/main/policies/sprint-race-straight-xl330-unilab-v1) — index [`docs/POLICIES_HUB.md`](../../docs/POLICIES_HUB.md).
 `sprint_speed_1p68` itself finishes in 1.42 s when it stays straight, but in
 the Arena's 0.8 m lane it turned into the wall on 3 of 5 starts.
 

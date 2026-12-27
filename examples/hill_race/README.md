@@ -6,6 +6,8 @@ matching Arena `hill-climb-1m5`). Arena entry
 [`hill-race-rocm`](https://huggingface.co/spaces/pollen-robotics/microduck-arena#/r/01M8VM96BK4QDA1E5K976A):
 **1.409 s, 5/5 finishes** ([`arena_score.txt`](arena_score.txt)).
 
+
+**Archive:** [`hill-race-xl330-unilab-v1`](https://huggingface.co/alexhegit/microduck-policies/tree/main/policies/hill-race-xl330-unilab-v1) — index [`docs/POLICIES_HUB.md`](../../docs/POLICIES_HUB.md).
 Commands stay at 1.2–1.8 m/s in training; `deploy/policy.onnx` remaps the
 Arena sweep 0.15–1.0 onto that band (`scripts/remap_onnx_command.py`).
 

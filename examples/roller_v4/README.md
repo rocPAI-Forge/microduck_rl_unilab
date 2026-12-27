@@ -5,6 +5,8 @@ Own ROCm entry on the rollers rig:
 **1.985 s, 5/5** ([`arena_score.txt`](arena_score.txt)). Replaces the earlier Hub
 bootstrap ([`../roller_sprint/`](../roller_sprint/), 3.527 s) for board credit.
 
+
+**Archive:** [`roller-sprint-xl330-unilab-v1`](https://huggingface.co/alexhegit/microduck-policies/tree/main/policies/roller-sprint-xl330-unilab-v1) — index [`docs/POLICIES_HUB.md`](../../docs/POLICIES_HUB.md).
 `model_15025` resumes [`../sprint_race_v2/`](../sprint_race_v2/) `model_14500` on
 `microduck_roller_sprint_v4_flat`. Commands stay on the Arena roller band
 (0.30–2.00 m/s), so `deploy/policy.onnx` is a plain export (no remap).

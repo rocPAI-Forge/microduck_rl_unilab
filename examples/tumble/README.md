@@ -6,6 +6,8 @@ and back in about half a second rather than planting the top of the head and
 going through a headstand. Simulation only; it has not run on a robot.
 [`play_video.mp4`](play_video.mp4) is a 2× slow side view from a standing start.
 
+
+**Archive:** [`domino-ducks-xl330-unilab-v1`](https://huggingface.co/alexhegit/microduck-policies/tree/main/policies/domino-ducks-xl330-unilab-v1) — index [`docs/POLICIES_HUB.md`](../../docs/POLICIES_HUB.md). Talent troupe archive; tumble weights are part of that entry lineage.
 MotrixSim cross-check: passes (full turn and standing 97.7-99.2% on Motrix, 96.1-100% on MuJoCo; [`docs/audits/sim2sim_tricks.md`](../../docs/audits/sim2sim_tricks.md)).
 
 | File | Contents |

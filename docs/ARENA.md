@@ -35,6 +35,10 @@ This page keeps **scores and entry history**; the hub doc is the download index.
 | Tug of War | [`tug-rocm`](https://huggingface.co/spaces/pollen-robotics/microduck-arena#/r/01M8WV14KMXNRFARPX7PFY) (prior) | [`examples/tug/`](../examples/tug/) (hill-race gait) | +9.4 cm |
 | Got a Talent | [`domino-ducks`](https://huggingface.co/spaces/pollen-robotics/microduck-arena#/r/01M8VCCZYV7WCKF6Q2NZS1) | `examples/tumble/deploy` plus face-off back row | voted |
 
+Entry names above are **Arena / legacy Hub mirrors** (often `*-rocm`). Canonical
+ONNX IDs look like `sprint-dense2-xl330-unilab-v1` — full map in
+[`POLICIES_HUB.md`](POLICIES_HUB.md).
+
 The Arena's times reproduce on x86_64 Linux, so a local `arena score` here gives
 the board's number (both sprint entries scored the same on the Space).
 
@@ -77,8 +81,12 @@ the stage, one policy each.
   start a step.
 
 A troupe borrows other ducks from public Hub repos pinned to a commit, so the
-roulade, sitstand and walker policies are published as repos of their own
-(`alexhegit/microduck-roulade`, `-sitstand`, `-sprint-stand`).
+roulade, sitstand and walker policies are still published as one-policy mirrors
+(`alexhegit/microduck-roulade`, `-sitstand`, `-sprint-stand`) for Arena pins.
+The same weights are also under
+[alexhegit/microduck-policies](https://huggingface.co/alexhegit/microduck-policies)
+as `roulade-xl330-unilab-v1`, `sitstand-xl330-unilab-v1`, and
+`sprint-stand-xl330-unilab-v1` (see [`POLICIES_HUB.md`](POLICIES_HUB.md)).
 
 ## Tools
 
@@ -106,16 +114,30 @@ cd ../microduck_rl_unilab && MUJOCO_GL=egl uv run --no-sync python scripts/rende
   /tmp/talent.npz --video arena_entries/talent/preview.mp4
 ```
 
-Publish and enter (`hf auth login` with a write token first). This does what
-microduck-challenges' `publish --onnx ... --enter` does, without its mjlab
-dependencies: a public repo tagged `microduck-policy` with `policy.onnx`, a
-`manifest.json` and a README (plus `timeline.json` for a stage), then the
-Arena's submit endpoint with the Hub token.
+### Publish (two tracks)
+
+Arena still enters from a **one-policy Hub mirror** (root `policy.onnx`). The
+**canonical archive** is the monorepo
+[alexhegit/microduck-policies](https://huggingface.co/alexhegit/microduck-policies)
+under `{stem}-{servo}-unilab-vN/` (this repo’s gaits use `xl330` + `unilab`).
+Naming and the ID table: [`POLICIES_HUB.md`](POLICIES_HUB.md).
+
+1. **Arena mirror + enter** (`hf auth login` with a write token first). Same
+   flow as microduck-challenges' `publish --onnx ... --enter`, without mjlab:
+   a public repo tagged `microduck-policy` with `policy.onnx`, a
+   `manifest.json` and a README (plus `timeline.json` for a stage), then the
+   Arena submit endpoint.
 
 ```bash
 uv run --no-sync scripts/arena_publish.py examples/sprint_stand/deploy/policy.onnx \
   --repo <user>/microduck-sprint-stand --event sprint-2m --enter
 ```
+
+2. **Archive into the monorepo** (after a keeper export). Copy the same ONNX
+   into `policies/<id>/<id>.onnx` on `alexhegit/microduck-policies`, update
+   that repo’s `manifest.json` / README index, and add a row in
+   [`POLICIES_HUB.md`](POLICIES_HUB.md) if this tree owns the training run.
+   Do not rely on the Arena mirror alone as the long-term download path.
 
 ### ONNX tools and what they bought
 

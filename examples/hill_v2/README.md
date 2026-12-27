@@ -7,6 +7,8 @@ onto 1.6-2.4. Entry
 **1.381 s, 5/5** (was 1.394 s with the same remap on `model_14249`,
 [`../hill_race_v2/`](../hill_race_v2/)).
 
+
+**Archive:** [`hill-race-xl330-unilab-v1`](https://huggingface.co/alexhegit/microduck-policies/tree/main/policies/hill-race-xl330-unilab-v1) — index [`docs/POLICIES_HUB.md`](../../docs/POLICIES_HUB.md).
 This is a near-identical policy that happened to score better, not a training gain: later
 checkpoints of the same run scored 1.56-1.83 s or lost seeds. Arena times move this much
 between neighbouring weights.
