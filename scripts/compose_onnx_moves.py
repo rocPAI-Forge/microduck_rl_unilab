@@ -2,7 +2,8 @@
 
 ``obs[60]`` (the sixth body command, which none of these policies uses) selects who acts:
 0 is ``--stand`` with the command as given, k is the k-th ``--move`` with the whole command
-zeroed, as it was trained. An Arena stage duck keeps one policy, so this is how it can wait,
+zeroed, as it was trained. ``--steered`` policies are numbered after the moves and get the command
+as given (a walk needs its velocity). An Arena stage duck keeps one policy, so this is how it can wait,
 spin on a beat and stand again.
 
     uv run --no-sync scripts/compose_onnx_moves.py --stand examples/velstand_getup/deploy/policy.onnx \
@@ -24,7 +25,8 @@ COMMAND = slice(48, 61)
 SELECT = 60
 
 
-def compose_moves(stand: Path, moves: list[Path]) -> onnx.ModelProto:
+def compose_moves(stand: Path, moves: list[Path], steered: list[Path] = ()) -> onnx.ModelProto:
+    zeroed, moves = len(moves), [*moves, *steered]
     mask = np.ones((1, OBS_SIZE), dtype=np.float32)
     mask[0, COMMAND] = 0.0
     no_select = np.ones((1, OBS_SIZE), dtype=np.float32)
@@ -43,7 +45,7 @@ def compose_moves(stand: Path, moves: list[Path]) -> onnx.ModelProto:
     for k, path in enumerate([stand, *moves]):
         model = compose.add_prefix(onnx.load(str(path)), prefix=f"p{k}_")
         (inp,), (out,) = model.graph.input, model.graph.output
-        source = "obs_move" if k else "obs_stand"
+        source = "obs_move" if 1 <= k <= zeroed else "obs_stand"
         for node in model.graph.node:
             node.input[:] = [source if name == inp.name else name for name in node.input]
         nodes += model.graph.node
@@ -71,16 +73,16 @@ def compose_moves(stand: Path, moves: list[Path]) -> onnx.ModelProto:
     return model
 
 
-def max_difference(merged: Path, stand: Path, moves: list[Path]) -> float:
+def max_difference(merged: Path, stand: Path, moves: list[Path], steered: list[Path] = ()) -> float:
     """The largest action difference between the merged ONNX and each source, on random observations."""
     session = ort.InferenceSession(str(merged), providers=["CPUExecutionProvider"])
     rng, worst = np.random.default_rng(0), 0.0
-    for k, path in enumerate([stand, *moves]):
+    for k, path in enumerate([stand, *moves, *steered]):
         source = ort.InferenceSession(str(path), providers=["CPUExecutionProvider"])
         for _ in range(50):
             obs = rng.normal(size=(1, OBS_SIZE)).astype(np.float32)
             alone = obs.copy()
-            alone[0, COMMAND if k else SELECT] = 0.0
+            alone[0, COMMAND if 1 <= k <= len(moves) else SELECT] = 0.0
             obs[0, SELECT] = k
             got = session.run(None, {"obs": obs})[0]
             want = source.run(None, {source.get_inputs()[0].name: alone})[0]
@@ -92,11 +94,12 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--stand", type=Path, required=True)
     parser.add_argument("--move", type=Path, nargs="+", required=True)
+    parser.add_argument("--steered", type=Path, nargs="*", default=[], help="policies that keep the command")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    onnx.save(compose_moves(args.stand, args.move), str(args.output))
-    worst = max_difference(args.output, args.stand, args.move)
+    onnx.save(compose_moves(args.stand, args.move, args.steered), str(args.output))
+    worst = max_difference(args.output, args.stand, args.move, args.steered)
     print(f"wrote {args.output}; largest difference from the sources {worst:.2e}")
     if worst > 1e-4:
         raise SystemExit("the merged policy does not match its sources")
