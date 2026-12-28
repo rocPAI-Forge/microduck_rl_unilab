@@ -33,7 +33,8 @@ This page keeps **scores and entry history**; the hub doc is the download index.
 | 2 m Roller Sprint | [`roller-sprint-rocm`](https://huggingface.co/spaces/pollen-robotics/microduck-arena#/r/01M8WKNWWHG84AA3HYZH74) (prior) | [`examples/roller_sprint/`](../examples/roller_sprint/) (Hub bootstrap) | 3.527 s, 5/5 |
 | Tug of War | [`tug-rocm`](https://huggingface.co/spaces/pollen-robotics/microduck-arena#/r/01M932ZVSNFHHZN157ENQM) | [`examples/tug_v2/`](../examples/tug_v2/) (race gait, command remapped, NaN-safe) | +109.9 cm, 5/5 pit wins |
 | Tug of War | [`tug-rocm`](https://huggingface.co/spaces/pollen-robotics/microduck-arena#/r/01M8WV14KMXNRFARPX7PFY) (prior) | [`examples/tug/`](../examples/tug/) (hill-race gait) | +9.4 cm |
-| Got a Talent | [`pirouette-soloist`](https://huggingface.co/spaces/pollen-robotics/microduck-arena#/r/01MAV2G1YA9PF0PP11VY69) | `examples/pirouette_troupe/deploy` plus two borrowed back rows | voted |
+| Got a Talent | [`The Last Pirouette`](https://huggingface.co/spaces/pollen-robotics/microduck-arena#/r/01MAX4J5BE59VJETD288BM) | `examples/pirouette_finale/deploy` plus two borrowed back rows | voted |
+| Got a Talent | [`pirouette-soloist`](https://huggingface.co/spaces/pollen-robotics/microduck-arena#/r/01MAV2G1YA9PF0PP11VY69) | `examples/pirouette_troupe/deploy` plus two borrowed back rows | off the voting board since 2026-12-28 |
 | Got a Talent | [`domino-ducks`](https://huggingface.co/spaces/pollen-robotics/microduck-arena#/r/01M8VCCZYV7WCKF6Q2NZS1) | `examples/tumble/deploy` plus face-off back row | off the voting board since 2026-12-27 |
 
 Entry names above are **Arena / legacy Hub mirrors** (often `*-rocm`). Canonical
@@ -66,6 +67,27 @@ then move less than 3 cm). `microduck_heist_flat` resumed `sprint_stand` with
 the command re-drawn every 0.6-3.0 s and stillness rewarded on a zero command:
 13.5 s against `sprint_stand`'s 25.3 s. `microduck_heist_v2_flat` tightens the
 light timings and stillness: 13.231 s, 5/5.
+
+## Got a Talent: The Last Pirouette
+
+The entry on the voting board since 2026-12-28.
+`arena_entries/pirouette_finale/make_timeline.py` writes `timeline.json`: the
+front three walk on in a V, look round and nod, roll forward one after another,
+and only at the end spin one 360 together and hold the lunge. Three tumble and
+two sitstand ducks play behind.
+
+```bash
+uv run --no-sync scripts/compose_onnx_moves.py \
+  --stand examples/velstand_getup/deploy/policy.onnx \
+  --move <pirouette360>/policy.onnx examples/roulade/deploy/policy.onnx \
+  --steered examples/sprint_stand/deploy/policy.onnx \
+  --output examples/pirouette_finale/deploy/policy.onnx
+```
+
+The sixth body command picks the move (0 stand, 1 360, 2 roulade, 3 walk);
+`--steered` policies keep the command, so the walk gets its velocity. The turn
+takes two starts of the 360, and the closing lunge is where the 360 settles when
+it is not released. Timings were searched for seed 1. Not tried on hardware.
 
 ## Got a Talent: Pirouette soloist
 

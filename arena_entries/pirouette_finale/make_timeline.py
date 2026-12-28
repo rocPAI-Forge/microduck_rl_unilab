@@ -1,4 +1,4 @@
-"""Write the "The Last Pirouette" Got a Talent timeline beside this file.
+"""Write the Got a Talent timeline of "The Last Pirouette" beside this file.
 
 Eight ducks, 20 s. The front three play one ONNX (scripts/compose_onnx_moves.py: the
 velstand_getup stand, then 1 DancePirouette360, 2 roulade, 3 the sprint_stand walk, picked by the
