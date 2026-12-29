@@ -1,0 +1,6 @@
+{
+  "name": "last-pirouette-winter",
+  "private": true,
+  "type": "module",
+  "dependencies": { "playwright-core": "^1.50.0", "three": "0.169.0" }
+}

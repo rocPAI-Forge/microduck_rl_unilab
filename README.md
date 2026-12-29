@@ -160,6 +160,12 @@ each), Roller Sprint 3.527 s, Tug of War +9.4 cm, and a Got a Talent
 face-off troupe. Entries, scores and the publish/preview tools are in
 [`docs/ARENA.md`](docs/ARENA.md).
 
+<p align="center">
+  <a href="arena_entries/pirouette_finale/winter/"><img src="docs/media/winter_newyear_360.gif" width="360" alt="The Last Pirouette in a snowy park, New Year greeting"></a><br>
+  <em>The Last Pirouette</em>, our Got a Talent entry, replayed in a snowy park as a New Year greeting.<br>
+  Our own render of the MuJoCo motion (the Arena draws its own stage); the composed policies are simulation only.
+</p>
+
 Published ONNX copies are archived in
 [alexhegit/microduck-policies](https://huggingface.co/alexhegit/microduck-policies)
 under IDs like `{stem}-{servo}-unilab-vN` (e.g. `sprint-dense2-xl330-unilab-v1`).

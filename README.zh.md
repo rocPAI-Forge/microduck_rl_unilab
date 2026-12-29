@@ -134,6 +134,12 @@ owner 配置和机器人 XML 资产。
 [`docs/POLICIES_HUB.zh.md`](docs/POLICIES_HUB.zh.md)（英文 [`POLICIES_HUB.md`](docs/POLICIES_HUB.md)）。
 Arena 旧镜像仓保留；日常下载以合集为准。比赛成绩见 [`docs/ARENA.md`](docs/ARENA.md)。
 
+<p align="center">
+  <a href="arena_entries/pirouette_finale/winter/"><img src="docs/media/winter_newyear_360.gif" width="360" alt="雪地公园版 The Last Pirouette，新年祝福"></a><br>
+  Got a Talent 参赛编排 <em>The Last Pirouette</em>，放进雪地公园做成的新年祝福。<br>
+  画面是我们用 MuJoCo 仿真动作自行渲染的（Arena 用它自己的舞台）；组合策略仅限仿真。
+</p>
+
 ## 版本
 
 当前版本：**0.6.0**（git 标签 `v0.6.0`）。这一版包含哪些内容、哪些策略已验证、有哪些已知限制，见 [`CHANGELOG.md`](CHANGELOG.md)。
